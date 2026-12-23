@@ -1,22 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function BrandIntro() {
   const [visible, setVisible] = useState(false)
+  const timer = useRef<number | null>(null)
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem('native-solutions-intro') === 'seen') return
-      sessionStorage.setItem('native-solutions-intro', 'seen')
-    } catch {
-      return
-    }
-
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     setVisible(true)
-    const timer = window.setTimeout(() => setVisible(false), 2700)
-    return () => window.clearTimeout(timer)
+    timer.current = window.setTimeout(() => {
+      timer.current = null
+      setVisible(false)
+    }, 1550)
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+    }
   }, [])
+
+  const dismiss = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = null
+    setVisible(false)
+  }
 
   if (!visible) return null
 
@@ -55,7 +60,7 @@ function BrandIntro() {
       <span className="intro-rule" />
       <button
         className="intro-skip"
-        onClick={() => setVisible(false)}
+        onClick={dismiss}
         type="button"
       >
         Skip introduction

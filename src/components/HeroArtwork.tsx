@@ -99,15 +99,6 @@ function HeroArtwork() {
             </feMerge>
           </filter>
         </defs>
-        <ellipse
-          className="emblem-orbit"
-          cx="50"
-          cy="50"
-          fill="none"
-          rx="42"
-          ry="18"
-          transform="rotate(-32 50 50)"
-        />
         <path
           d="M17 76V24l34 52V24"
           fill="none"

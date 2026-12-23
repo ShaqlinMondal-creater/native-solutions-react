@@ -398,11 +398,6 @@
   opacity: 0.04;
 }
 
-.emblem-orbit {
-  stroke: rgba(37, 75, 255, 0.38);
-  stroke-width: 0.5;
-}
-
 .visual-coordinate {
   position: absolute;
   right: 3%;
@@ -907,7 +902,7 @@
   background:
     radial-gradient(ellipse at 50% 45%, rgba(241, 243, 245, 0.9), transparent 45%),
     #fff;
-  animation: intro-out 480ms 2.2s both cubic-bezier(0.5, 0, 0.2, 1);
+  animation: intro-out 360ms 1.14s both cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .intro-emblem {
@@ -916,7 +911,7 @@
   width: clamp(120px, 17vw, 174px);
   aspect-ratio: 1;
   place-items: center;
-  animation: emblem-emerge 1150ms 180ms both cubic-bezier(0.2, 0.65, 0.2, 1);
+  animation: emblem-emerge 650ms 80ms both cubic-bezier(0.2, 0.65, 0.2, 1);
 }
 
 .intro-monogram {
@@ -936,13 +931,13 @@
 .intro-line-n {
   stroke-dasharray: 165;
   stroke-dashoffset: 165;
-  animation: draw-line 880ms 220ms both cubic-bezier(0.5, 0, 0.15, 1);
+  animation: draw-line 500ms 100ms both cubic-bezier(0.5, 0, 0.15, 1);
 }
 
 .intro-line-s {
   stroke-dasharray: 145;
   stroke-dashoffset: 145;
-  animation: draw-line 920ms 520ms both cubic-bezier(0.5, 0, 0.15, 1);
+  animation: draw-line 520ms 260ms both cubic-bezier(0.5, 0, 0.15, 1);
 }
 
 .intro-light-sweep {
@@ -955,7 +950,7 @@
   filter: blur(7px);
   opacity: 0;
   transform: skewX(-23deg);
-  animation: light-sweep 760ms 1.28s both ease-in-out;
+  animation: light-sweep 420ms 620ms both ease-in-out;
 }
 
 .intro-wordmark {
@@ -966,7 +961,7 @@
   font-weight: 570;
   letter-spacing: -0.25px;
   opacity: 0;
-  animation: wordmark-in 500ms 1.52s both ease-out;
+  animation: wordmark-in 350ms 720ms both ease-out;
 }
 
 .intro-wordmark span:last-child {
@@ -980,7 +975,7 @@
   margin-top: 17px;
   background: linear-gradient(90deg, transparent, var(--blue), transparent);
   opacity: 0;
-  animation: wordmark-in 400ms 1.68s both ease-out;
+  animation: wordmark-in 300ms 820ms both ease-out;
 }
 
 .intro-skip {
@@ -1075,8 +1070,7 @@
 }
 
 @keyframes intro-out {
-  0%,
-  76% {
+  0% {
     opacity: 1;
     visibility: visible;
   }

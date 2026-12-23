@@ -2,11 +2,14 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   CanvasTexture,
+  CubicBezierCurve3,
+  CurvePath,
   EquirectangularReflectionMapping,
-  ExtrudeGeometry,
   Group,
-  Shape,
+  LineCurve3,
   SRGBColorSpace,
+  TubeGeometry,
+  Vector3,
 } from 'three'
 
 function StudioReflections() {
@@ -65,54 +68,61 @@ function StudioReflections() {
   return null
 }
 
-function createNGeometry() {
-  const shape = new Shape()
-  shape.moveTo(-1.5, -1.2)
-  shape.lineTo(-1.16, -1.2)
-  shape.lineTo(-1.16, 0.58)
-  shape.lineTo(0.12, -1.2)
-  shape.lineTo(0.45, -1.2)
-  shape.lineTo(0.45, 1.2)
-  shape.lineTo(0.11, 1.2)
-  shape.lineTo(0.11, -0.56)
-  shape.lineTo(-1.16, 1.2)
-  shape.lineTo(-1.5, 1.2)
-  shape.closePath()
+function markPoint(x: number, y: number, z = 0) {
+  return new Vector3((x - 50) / 20, (50 - y) / 20, z)
+}
 
-  return new ExtrudeGeometry(shape, {
-    bevelEnabled: true,
-    bevelSegments: 4,
-    bevelSize: 0.055,
-    bevelThickness: 0.055,
-    curveSegments: 8,
-    depth: 0.24,
-    steps: 1,
-  })
+function createNGeometry() {
+  const path = new CurvePath<Vector3>()
+  path.add(new LineCurve3(markPoint(17, 76), markPoint(17, 24)))
+  path.add(new LineCurve3(markPoint(17, 24), markPoint(51, 76)))
+  path.add(new LineCurve3(markPoint(51, 76), markPoint(51, 24)))
+  return new TubeGeometry(path, 120, 0.075, 16, false)
 }
 
 function createSGeometry() {
-  const shape = new Shape()
-  shape.moveTo(1.72, 1.15)
-  shape.bezierCurveTo(1.35, 1.46, 0.65, 1.46, 0.34, 1.08)
-  shape.bezierCurveTo(-0.02, 0.64, 0.34, 0.1, 0.94, -0.12)
-  shape.bezierCurveTo(1.28, -0.24, 1.44, -0.38, 1.4, -0.64)
-  shape.bezierCurveTo(1.34, -1, 0.62, -1.12, 0.15, -0.74)
-  shape.lineTo(0.07, -1.05)
-  shape.bezierCurveTo(0.55, -1.42, 1.45, -1.38, 1.72, -0.9)
-  shape.bezierCurveTo(2, -0.4, 1.7, -0.02, 1.12, 0.22)
-  shape.bezierCurveTo(0.66, 0.38, 0.35, 0.63, 0.58, 0.9)
-  shape.bezierCurveTo(0.78, 1.13, 1.28, 1.1, 1.58, 0.88)
-  shape.closePath()
-
-  return new ExtrudeGeometry(shape, {
-    bevelEnabled: true,
-    bevelSegments: 4,
-    bevelSize: 0.055,
-    bevelThickness: 0.055,
-    curveSegments: 12,
-    depth: 0.24,
-    steps: 1,
-  })
+  const path = new CurvePath<Vector3>()
+  path.add(
+    new CubicBezierCurve3(
+      markPoint(83, 31, 0.12),
+      markPoint(76, 23, 0.12),
+      markPoint(67, 20, 0.12),
+      markPoint(58, 21, 0.12),
+    ),
+  )
+  path.add(
+    new CubicBezierCurve3(
+      markPoint(58, 21, 0.12),
+      markPoint(46, 22, 0.12),
+      markPoint(39, 29, 0.12),
+      markPoint(39, 37, 0.12),
+    ),
+  )
+  path.add(
+    new CubicBezierCurve3(
+      markPoint(39, 37, 0.12),
+      markPoint(39, 54, 0.12),
+      markPoint(74, 47, 0.12),
+      markPoint(74, 63, 0.12),
+    ),
+  )
+  path.add(
+    new CubicBezierCurve3(
+      markPoint(74, 63, 0.12),
+      markPoint(74, 72, 0.12),
+      markPoint(65, 79, 0.12),
+      markPoint(53, 80, 0.12),
+    ),
+  )
+  path.add(
+    new CubicBezierCurve3(
+      markPoint(53, 80, 0.12),
+      markPoint(42, 80, 0.12),
+      markPoint(34, 76, 0.12),
+      markPoint(28, 69, 0.12),
+    ),
+  )
+  return new TubeGeometry(path, 180, 0.075, 16, false)
 }
 
 function TitaniumEmblem({ active }: { active: boolean }) {
@@ -136,7 +146,7 @@ function TitaniumEmblem({ active }: { active: boolean }) {
   })
 
   return (
-    <group ref={group} rotation={[0.06, -0.32, -0.05]} scale={0.72}>
+    <group ref={group} rotation={[0.06, -0.32, -0.05]} scale={0.9}>
       <mesh geometry={nGeometry} position={[-0.2, 0, 0]}>
         <meshPhysicalMaterial
           clearcoat={1}
@@ -154,10 +164,6 @@ function TitaniumEmblem({ active }: { active: boolean }) {
           metalness={0.88}
           roughness={0.2}
         />
-      </mesh>
-      <mesh position={[0, 0, -0.45]} rotation={[Math.PI / 2.2, 0, 0]}>
-        <torusGeometry args={[2.05, 0.012, 8, 120]} />
-        <meshBasicMaterial color="#254bff" transparent opacity={0.38} />
       </mesh>
     </group>
   )
