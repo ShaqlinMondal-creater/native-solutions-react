@@ -1,9 +1,9 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { projects } from '../data/projects'
+import { getFeaturedProjects, getProjectTypeLabel } from '../data/projects'
 import ProjectArtwork from './ProjectArtwork'
 
 function FeaturedProjectsSection() {
-  const featuredProjects = projects.filter((project) => project.featured)
+  const featuredProjects = getFeaturedProjects()
 
   return (
     <section aria-labelledby="featured-projects-title" className="featured-projects-section">
@@ -21,8 +21,8 @@ function FeaturedProjectsSection() {
             </h2>
           </div>
           <p className="section-description">
-            A look at the digital products and experiences in our portfolio.
-            Project details are published only when verified.
+            Independent projects and professional portfolio work, presented
+            separately from Native Solutions client engagements.
           </p>
         </div>
 
@@ -38,14 +38,20 @@ function FeaturedProjectsSection() {
                 className="featured-project-visual"
                 href={`/work/${project.slug}`}
               >
-                <ProjectArtwork preview={project.preview} title={project.title} />
+                <ProjectArtwork
+                  project={project}
+                  sizes="(min-width: 760px) 90vw, 100vw"
+                />
                 <span className="project-open"><ArrowUpRight aria-hidden="true" size={18} /></span>
               </a>
               <div className="featured-project-copy">
                 <div>
                   <span className="project-category">{project.category}</span>
                   <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
-                  <p>{project.description}</p>
+                  <p>{project.shortDescription}</p>
+                  <span className="project-origin-label">
+                    {getProjectTypeLabel(project.projectType)}
+                  </span>
                 </div>
                 <a className="project-text-link" href={`/work/${project.slug}`}>
                   View case study <ArrowRight aria-hidden="true" size={15} />

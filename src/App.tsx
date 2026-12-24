@@ -88,7 +88,7 @@ function getPageMeta(page: ReturnType<typeof getPage>) {
     case 'case-study':
       return {
         title: `${page.project.title} | Work | Native Solutions`,
-        description: page.project.description,
+        description: page.project.shortDescription,
       }
     case 'about':
       return {
