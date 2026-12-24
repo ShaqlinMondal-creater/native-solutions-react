@@ -52,8 +52,8 @@ export type Project = {
 }
 
 const professionalAttribution =
-  'Professional portfolio work by Shaqlin Mondal; not a Native Solutions client engagement.'
-const personalAttribution = 'Independent project by Shaqlin Mondal.'
+  'Professional portfolio work; not a Native Solutions client engagement.'
+const personalAttribution = 'Independent project.'
 
 // Keep this file as the source of truth for portfolio pages. Add one record per
 // project and place approved assets in /public/projects. Thumbnail, cover,
@@ -99,13 +99,13 @@ export const projects: Project[] = [
     title: 'Haneri',
     category: 'E-commerce',
     shortDescription: 'A Laravel e-commerce store with backend setup and selected frontend development contributions.',
-    detailedDescription: 'Haneri is professional portfolio work on a Laravel-based e-commerce store. Shaqlin Mondal\'s contribution covered backend setup and part of the frontend. The project is presented within that contribution boundary, rather than as a claim to the entire store.',
+    detailedDescription: 'Haneri is professional portfolio work on a Laravel-based e-commerce store. The documented contribution covered backend setup and selected frontend development. The project is presented within that contribution boundary, rather than as a claim to the entire store.',
     thumbnail: '/projects/haneri.webp',
     coverImage: '/projects/haneri.webp',
     desktopScreenshot: '/projects/haneri.webp',
     technologies: ['Laravel', 'MySQL'],
     gallery: [{ src: '/projects/haneri-02.jpg', alt: 'Additional Haneri project screenshot' }],
-    overview: 'Haneri is professional portfolio work on a Laravel-based e-commerce store. Shaqlin Mondal\'s contribution covered backend setup and part of the frontend. The project is presented within that contribution boundary, rather than as a claim to the entire store.',
+    overview: 'Haneri is professional portfolio work on a Laravel-based e-commerce store. The documented contribution covered backend setup and selected frontend development. The project is presented within that contribution boundary, rather than as a claim to the entire store.',
     businessObjectives: [
       'Establish the backend foundation for the e-commerce store.',
       'Contribute to the storefront interface within the assigned scope.',
@@ -684,7 +684,7 @@ export const projects: Project[] = [
       { src: '/projects/northline-06.jpg', alt: 'Northline task management screenshot 6' },
       { src: '/projects/northline-07.jpg', alt: 'Northline task management screenshot 7' },
     ],
-    overview: 'Northline is an independent task-management project by Shaqlin Mondal. The project is focused on organizing tasks within a web application and is documented through the available portfolio screenshots. The project is private and does not provide a public demo.',
+    overview: 'Northline is an independent task-management project focused on organizing tasks within a web application and documented through the available portfolio screenshots. The project is private and does not provide a public demo.',
     businessObjectives: [
       'Provide a dedicated digital space for task management.',
     ],
@@ -693,7 +693,7 @@ export const projects: Project[] = [
     ],
     developmentApproach: 'The recorded architecture uses React, Node.js, Express and MongoDB.',
     projectType: 'personal',
-    attribution: 'Private personal project by Shaqlin Mondal.',
+    attribution: 'Private independent project; no public demo.',
     featured: false,
     isPublished: true,
     displayOrder: 21,

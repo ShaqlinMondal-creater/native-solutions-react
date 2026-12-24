@@ -1241,9 +1241,9 @@
 
 .process-rail {
   position: absolute;
-  top: 7px;
-  right: 12.5%;
-  left: 12.5%;
+  top: 7.5px;
+  right: calc(25% - 7.5px);
+  left: 7.5px;
   height: 1px;
   background: rgba(209, 217, 227, 0.28);
 }
@@ -1260,7 +1260,7 @@
 .process-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 25px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1268,7 +1268,7 @@
 
 .process-step {
   position: relative;
-  padding-top: 35px;
+  padding: 35px 25px 0 0;
 }
 
 .process-marker {
@@ -1936,10 +1936,10 @@
   }
 
   .process-rail {
-    top: 8px;
+    top: 8.5px;
     right: auto;
     bottom: 8px;
-    left: 7px;
+    left: 7.5px;
     width: 1px;
     height: auto;
   }

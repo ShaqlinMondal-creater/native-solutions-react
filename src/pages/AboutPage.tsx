@@ -37,11 +37,11 @@ function AboutPage() {
           <h2>A practical approach<br />to digital <em>products.</em></h2>
           <p>
             Native Solutions brings together interface design, full-stack
-            development and practical product thinking. Led by developer Shaqlin
-            Mondal, our approach draws on independent products and professional
-            work across e-commerce, SaaS, institutional portals, custom
-            administration systems and business websites. We focus on building
-            software that makes sense for the people who use and maintain it.
+            development and practical product thinking. Our approach draws on
+            independent products and professional work across e-commerce, SaaS,
+            institutional portals, custom administration systems and business
+            websites. We focus on building software that makes sense for the
+            people who use and maintain it.
           </p>
         </div>
       </section>

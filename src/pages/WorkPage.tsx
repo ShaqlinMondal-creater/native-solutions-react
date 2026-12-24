@@ -24,7 +24,7 @@ function WorkPage() {
     <div className="inner-page work-page">
       <PageHero
         className="work-page-hero"
-        description="Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' own studio projects. Each entry identifies its original context and contribution."
+        description="Explore independent projects and professional development work alongside Native Solutions studio projects. Each entry identifies its original context and contribution."
         eyebrow="Our work / Portfolio"
         title={<>Digital products<br /><em>in practice.</em></>}
       />

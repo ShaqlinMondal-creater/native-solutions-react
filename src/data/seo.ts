@@ -28,7 +28,7 @@ const staticPages: Record<string, Pick<SeoMetadata, 'title' | 'description'>> = 
   '/work': {
     title: 'Our Work | Native Solutions',
     description:
-      "Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' studio projects, with original context and contribution.",
+      "Explore independent projects, professional development work and Native Solutions' studio projects, with original context and contribution.",
   },
   '/about': {
     title: 'About Native Solutions | Digital Engineering Studio',
