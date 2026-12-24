@@ -51,7 +51,7 @@ function BrandIntro() {
             d="M83 31c-7-8-16-11-25-10-12 1-19 8-19 16 0 17 35 10 35 26 0 9-9 16-21 17-11 0-19-4-25-11"
           />
         </svg>
-        <span className="intro-light-sweep" />
+        <span className="intro-light-sweep" style={{ animationDuration: '483ms' }} />
       </div>
       <div className="intro-wordmark">
         <span>Native</span>
