@@ -5,7 +5,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type ErrorInfo,
   type ReactNode,
 } from 'react'
 
@@ -25,7 +24,7 @@ class SceneErrorBoundary extends Component<
     return { failed: true }
   }
 
-  componentDidCatch(error: Error, _errorInfo: ErrorInfo) {
+  componentDidCatch(error: Error) {
     console.error('The 3D hero could not load; showing the static emblem.', error)
     this.props.onFailure()
   }

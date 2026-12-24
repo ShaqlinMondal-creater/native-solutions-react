@@ -23,7 +23,9 @@ export type Project = {
   category: ProjectCategory
   shortDescription: string
   detailedDescription?: string
-  thumbnail?: string
+  thumbnail: string | undefined
+  thumbnailPosition?: string
+  thumbnailFit?: 'cover' | 'contain'
   coverImage?: string
   desktopScreenshot?: string
   mobileScreenshot?: string
@@ -43,13 +45,9 @@ export type Project = {
   liveUrl?: string
   githubUrl?: string
   featured: boolean
+  isPublished: boolean
   displayOrder: number
   availability?: ProjectAvailability
-}
-
-const screenshotSet = (assetName: string) => {
-  const image = `/projects/${assetName}.webp`
-  return { thumbnail: image, coverImage: image, desktopScreenshot: image }
 }
 
 const professionalAttribution =
@@ -57,9 +55,9 @@ const professionalAttribution =
 const personalAttribution = 'Independent project by Shaqlin Mondal.'
 
 // Keep this file as the source of truth for portfolio pages. Add one record per
-// project and place its assets in /public/projects; categories, featured status,
-// and display order automatically drive filters and project listings. Only fill
-// narrative, video, outcome, mobile, or repository fields when verified.
+// project and place its assets in /public/projects. Thumbnail, cover, gallery,
+// and video media are independent; categories, publication, featured status,
+// and display order drive the public listings. Only add verified details.
 export const projects: Project[] = [
   {
     id: 'liwaas',
@@ -69,7 +67,9 @@ export const projects: Project[] = [
     shortDescription: 'Fashion e-commerce platform with payments, shipping integration, and site configuration tools.',
     detailedDescription:
       'Personal project: a fashion e-commerce platform with Razorpay, shipping integration, and an admin panel for site configuration.',
-    ...screenshotSet('liwaas'),
+    thumbnail: '/projects/liwaas.webp',
+    coverImage: '/projects/liwaas.webp',
+    desktopScreenshot: '/projects/liwaas.webp',
     technologies: ['Laravel', 'React', 'MySQL', 'Razorpay'],
     overview:
       'A personal fashion commerce project bringing the storefront, payment flow, shipping integration, and site configuration into one platform.',
@@ -78,6 +78,7 @@ export const projects: Project[] = [
     attribution: personalAttribution,
     liveUrl: 'https://liwaas.com',
     featured: true,
+    isPublished: true,
     displayOrder: 1,
   },
   {
@@ -87,13 +88,16 @@ export const projects: Project[] = [
     category: 'E-commerce',
     shortDescription: 'Laravel e-commerce store; portfolio notes describe backend setup and a partial frontend contribution.',
     detailedDescription: 'E-commerce store built in Laravel. Backend setup and part of the frontend.',
-    ...screenshotSet('haneri'),
+    thumbnail: '/projects/haneri.webp',
+    coverImage: '/projects/haneri.webp',
+    desktopScreenshot: '/projects/haneri.webp',
     technologies: ['Laravel', 'MySQL'],
     gallery: [{ src: '/projects/haneri-02.jpg', alt: 'Additional Haneri project screenshot' }],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://haneri.com',
     featured: false,
+    isPublished: true,
     displayOrder: 2,
   },
   {
@@ -102,7 +106,9 @@ export const projects: Project[] = [
     title: 'Stockout',
     category: 'E-commerce',
     shortDescription: 'Multi-vendor marketplace.',
-    ...screenshotSet('stockout'),
+    thumbnail: '/projects/stockout.webp',
+    coverImage: '/projects/stockout.webp',
+    desktopScreenshot: '/projects/stockout.webp',
     technologies: ['Laravel', 'REST API', 'Razorpay'],
     gallery: [
       { src: '/projects/stockout-02.jpg', alt: 'Stockout marketplace screenshot 2' },
@@ -113,6 +119,7 @@ export const projects: Project[] = [
     attribution: professionalAttribution,
     liveUrl: 'https://stockoutindia.com',
     featured: true,
+    isPublished: true,
     displayOrder: 3,
   },
   {
@@ -121,7 +128,9 @@ export const projects: Project[] = [
     title: 'Anhussanally',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a business.',
-    ...screenshotSet('anhussanally'),
+    thumbnail: '/projects/anhussanally.webp',
+    coverImage: '/projects/anhussanally.webp',
+    desktopScreenshot: '/projects/anhussanally.webp',
     technologies: ['PHP'],
     gallery: [
       { src: '/projects/anhussanally-01.jpg', alt: 'Anhussanally product catalogue screenshot 1' },
@@ -131,6 +140,7 @@ export const projects: Project[] = [
     attribution: professionalAttribution,
     liveUrl: 'https://anhussunally.com',
     featured: false,
+    isPublished: true,
     displayOrder: 4,
   },
   {
@@ -139,7 +149,9 @@ export const projects: Project[] = [
     title: 'Johar Traders',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a business.',
-    ...screenshotSet('johar'),
+    thumbnail: '/projects/johar.webp',
+    coverImage: '/projects/johar.webp',
+    desktopScreenshot: '/projects/johar.webp',
     technologies: ['PHP'],
     gallery: [
       { src: '/projects/johar-traders-01.jpg', alt: 'Johar Traders catalogue screenshot 1' },
@@ -149,6 +161,7 @@ export const projects: Project[] = [
     attribution: professionalAttribution,
     liveUrl: 'https://johartraders.in',
     featured: false,
+    isPublished: true,
     displayOrder: 5,
     availability: 'offline',
   },
@@ -158,12 +171,15 @@ export const projects: Project[] = [
     title: 'Sakberally',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a business.',
-    ...screenshotSet('sakberally'),
+    thumbnail: '/projects/sakberally.webp',
+    coverImage: '/projects/sakberally.webp',
+    desktopScreenshot: '/projects/sakberally.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://sakberally.com/',
     featured: false,
+    isPublished: true,
     displayOrder: 6,
     availability: 'offline',
   },
@@ -173,7 +189,9 @@ export const projects: Project[] = [
     title: 'Frosty Business',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a business.',
-    ...screenshotSet('frosty'),
+    thumbnail: '/projects/frosty.webp',
+    coverImage: '/projects/frosty.webp',
+    desktopScreenshot: '/projects/frosty.webp',
     technologies: ['PHP'],
     gallery: [
       { src: '/projects/frosty-business-01.jpg', alt: 'Frosty Business catalogue screenshot 1' },
@@ -183,6 +201,7 @@ export const projects: Project[] = [
     attribution: professionalAttribution,
     liveUrl: 'https://frostybusiness.com',
     featured: false,
+    isPublished: true,
     displayOrder: 7,
   },
   {
@@ -193,7 +212,9 @@ export const projects: Project[] = [
     shortDescription: 'Institution portal with student profiles, academic records, payment setup, and an online admission process.',
     detailedDescription:
       'Institution portal with an admin panel, student profiles, report cards, admit cards, payment setup, and a public admission process.',
-    ...screenshotSet('saifee'),
+    thumbnail: '/projects/saifee.webp',
+    coverImage: '/projects/saifee.webp',
+    desktopScreenshot: '/projects/saifee.webp',
     technologies: ['Laravel', 'MySQL'],
     keyFeatures: [
       'Admin panel',
@@ -205,6 +226,7 @@ export const projects: Project[] = [
     attribution: professionalAttribution,
     liveUrl: 'https://www.saifeeschool.in',
     featured: true,
+    isPublished: true,
     displayOrder: 8,
   },
   {
@@ -213,12 +235,15 @@ export const projects: Project[] = [
     title: 'Raj Interiors',
     category: 'Company site',
     shortDescription: 'Company site with services and contact flows.',
-    ...screenshotSet('raj'),
+    thumbnail: '/projects/raj.webp',
+    coverImage: '/projects/raj.webp',
+    desktopScreenshot: '/projects/raj.webp',
     technologies: ['Tailwind CSS', 'PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://rajinteriors.in',
     featured: false,
+    isPublished: true,
     displayOrder: 9,
     availability: 'offline',
   },
@@ -228,12 +253,15 @@ export const projects: Project[] = [
     title: 'Safe Technical India',
     category: 'Company site',
     shortDescription: 'WordPress company site with services and contact flows.',
-    ...screenshotSet('safetech-india'),
+    thumbnail: '/projects/safetech-india.webp',
+    coverImage: '/projects/safetech-india.webp',
+    desktopScreenshot: '/projects/safetech-india.webp',
     technologies: ['WordPress'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://www.safetechnicalindia.in',
     featured: false,
+    isPublished: true,
     displayOrder: 10,
   },
   {
@@ -242,12 +270,15 @@ export const projects: Project[] = [
     title: 'Safe Technical',
     category: 'Company site',
     shortDescription: 'WordPress company site with services and contact flows.',
-    ...screenshotSet('safetech'),
+    thumbnail: '/projects/safetech.webp',
+    coverImage: '/projects/safetech.webp',
+    desktopScreenshot: '/projects/safetech.webp',
     technologies: ['WordPress'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://www.safetechnical.in',
     featured: false,
+    isPublished: true,
     displayOrder: 11,
     availability: 'offline',
   },
@@ -257,13 +288,16 @@ export const projects: Project[] = [
     title: 'Fluidtech',
     category: 'Company site',
     shortDescription: 'WordPress company site with services and contact flows.',
-    ...screenshotSet('fluidtech'),
+    thumbnail: '/projects/fluidtech.webp',
+    coverImage: '/projects/fluidtech.webp',
+    desktopScreenshot: '/projects/fluidtech.webp',
     technologies: ['WordPress'],
     gallery: [{ src: '/projects/fluidtech-01.jpg', alt: 'Fluidtech company site screenshot' }],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://fluidtech.co',
     featured: false,
+    isPublished: true,
     displayOrder: 12,
   },
   {
@@ -272,12 +306,15 @@ export const projects: Project[] = [
     title: 'Alamdar International',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a business.',
-    ...screenshotSet('alamdar'),
+    thumbnail: '/projects/alamdar.webp',
+    coverImage: '/projects/alamdar.webp',
+    desktopScreenshot: '/projects/alamdar.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://alamdarinternational.com',
     featured: false,
+    isPublished: true,
     displayOrder: 13,
   },
   {
@@ -286,12 +323,15 @@ export const projects: Project[] = [
     title: 'Supersteel',
     category: 'WooCommerce',
     shortDescription: 'Product catalogue website for a power tools brand.',
-    ...screenshotSet('supersteel'),
+    thumbnail: '/projects/supersteel.webp',
+    coverImage: '/projects/supersteel.webp',
+    desktopScreenshot: '/projects/supersteel.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://supersteel.in',
     featured: false,
+    isPublished: true,
     displayOrder: 14,
   },
   {
@@ -300,12 +340,15 @@ export const projects: Project[] = [
     title: 'Taraktube',
     category: 'Company site',
     shortDescription: 'Company website.',
-    ...screenshotSet('taraktube'),
+    thumbnail: '/projects/taraktube.webp',
+    coverImage: '/projects/taraktube.webp',
+    desktopScreenshot: '/projects/taraktube.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://taraktubeco.com',
     featured: false,
+    isPublished: true,
     displayOrder: 15,
   },
   {
@@ -314,12 +357,15 @@ export const projects: Project[] = [
     title: 'Topgrip',
     category: 'Company site',
     shortDescription: 'Company website with services and contact pages.',
-    ...screenshotSet('topgrip'),
+    thumbnail: '/projects/topgrip.webp',
+    coverImage: '/projects/topgrip.webp',
+    desktopScreenshot: '/projects/topgrip.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://topgrip.co.in',
     featured: false,
+    isPublished: true,
     displayOrder: 16,
   },
   {
@@ -328,12 +374,15 @@ export const projects: Project[] = [
     title: 'TBL Industrial',
     category: 'Company site',
     shortDescription: 'Company website with services and contact pages.',
-    ...screenshotSet('tbl'),
+    thumbnail: '/projects/tbl.webp',
+    coverImage: '/projects/tbl.webp',
+    desktopScreenshot: '/projects/tbl.webp',
     technologies: ['PHP'],
     projectType: 'professional',
     attribution: professionalAttribution,
     liveUrl: 'https://tblindustrial.com',
     featured: false,
+    isPublished: true,
     displayOrder: 17,
   },
   {
@@ -344,7 +393,9 @@ export const projects: Project[] = [
     shortDescription: 'Quotation management SaaS with admin and seller panels, subscription access, and Razorpay.',
     detailedDescription:
       'Personal SaaS: quotation management with admin and seller panels, subscription-based access, and Razorpay. Each seller manages their own products, customers, and quotations.',
-    ...screenshotSet('smartquote'),
+    thumbnail: '/projects/smartquote.webp',
+    coverImage: '/projects/smartquote.webp',
+    desktopScreenshot: '/projects/smartquote.webp',
     technologies: ['React', 'Laravel', 'MySQL', 'Razorpay'],
     overview:
       'A personal SaaS project for quotation management, with distinct admin and seller workspaces and subscription-based access.',
@@ -359,6 +410,7 @@ export const projects: Project[] = [
     attribution: personalAttribution,
     liveUrl: 'https://smart-quote-three.vercel.app',
     featured: true,
+    isPublished: true,
     displayOrder: 18,
   },
   {
@@ -369,7 +421,9 @@ export const projects: Project[] = [
     shortDescription: 'Mess management SaaS with role-specific panels and subscriptions for each mess.',
     detailedDescription:
       'Personal SaaS: mess management with admin, president, manager, and member panels, and a subscription for each mess.',
-    ...screenshotSet('bhuribhoj'),
+    thumbnail: '/projects/bhuribhoj.webp',
+    coverImage: '/projects/bhuribhoj.webp',
+    desktopScreenshot: '/projects/bhuribhoj.webp',
     technologies: ['React', 'Laravel', 'MySQL', 'Razorpay'],
     gallery: [
       { src: '/projects/bhuribhoj-01.jpg', alt: 'BhuriBhoj project screenshot 1' },
@@ -387,6 +441,7 @@ export const projects: Project[] = [
     attribution: personalAttribution,
     liveUrl: 'https://bhuribhoj-v1.vercel.app',
     featured: false,
+    isPublished: true,
     displayOrder: 19,
   },
   {
@@ -397,6 +452,7 @@ export const projects: Project[] = [
     shortDescription: 'Admin panels for quotation, sales order, and sales invoice generation.',
     detailedDescription:
       'Professional work building admin panels for quotation, sales order, and sales invoice generation for businesses.',
+    thumbnail: undefined,
     technologies: ['React', 'Laravel', 'MySQL'],
     overview:
       'A set of business-facing admin panels for preparing quotations, sales orders, and sales invoices.',
@@ -405,6 +461,7 @@ export const projects: Project[] = [
     attribution:
       'Professional work at Dotcom Solutions; not a Native Solutions client engagement.',
     featured: false,
+    isPublished: true,
     displayOrder: 20,
     availability: 'private',
   },
@@ -429,6 +486,7 @@ export const projects: Project[] = [
     projectType: 'personal',
     attribution: 'Private personal project by Shaqlin Mondal.',
     featured: false,
+    isPublished: true,
     displayOrder: 21,
     availability: 'private',
   },
@@ -440,6 +498,7 @@ export const projects: Project[] = [
     shortDescription: 'Responsive digital presence for Native Solutions and its engineering services.',
     detailedDescription:
       'The studio’s own responsive website, built with React and TypeScript to present its services, project work, and enquiry experience.',
+    thumbnail: undefined,
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis', 'Vite'],
     overview:
       'A studio-owned digital experience with routed service and project pages, responsive interface compositions, and a frontend-ready project enquiry flow.',
@@ -455,20 +514,30 @@ export const projects: Project[] = [
     attribution: 'Native Solutions studio-owned digital experience.',
     liveUrl: 'https://nativesolutions.live',
     featured: false,
+    isPublished: true,
     displayOrder: 22,
   },
 ]
 
 projects.sort((a, b) => a.displayOrder - b.displayOrder)
 
+export const getPublishedProjects = () =>
+  projects.filter((project) => project.isPublished)
+
+export const getProjectsByCategory = (category?: ProjectCategory) =>
+  getPublishedProjects().filter((project) => !category || project.category === category)
+
 export const getProjectBySlug = (slug: string) =>
-  projects.find((project) => project.slug === slug)
+  getPublishedProjects().find((project) => project.slug === slug)
 
 export const getFeaturedProjects = () =>
-  projects.filter((project) => project.featured)
+  getPublishedProjects().filter((project) => project.featured)
 
 export const getProjectCategories = () =>
-  [...new Set(projects.map((project) => project.category))]
+  [...new Set(getPublishedProjects().map((project) => project.category))]
+
+export const getProjectPosition = (project: Project) =>
+  getPublishedProjects().findIndex((item) => item.id === project.id) + 1
 
 export const getProjectTypeLabel = (type: ProjectType) => {
   const labels: Record<ProjectType, string> = {
@@ -480,13 +549,15 @@ export const getProjectTypeLabel = (type: ProjectType) => {
 }
 
 export const getRelatedProjects = (project: Project, limit = 2) => {
-  const otherProjects = projects.filter((item) => item.slug !== project.slug)
+  const otherProjects = getPublishedProjects().filter((item) => item.slug !== project.slug)
   const sameCategory = otherProjects.filter((item) => item.category === project.category)
   const otherCategories = otherProjects.filter((item) => item.category !== project.category)
   return [...sameCategory, ...otherCategories].slice(0, limit)
 }
 
 export const getNextProject = (project: Project) => {
-  const index = projects.findIndex((item) => item.id === project.id)
-  return projects[(index + 1) % projects.length]
+  const publishedProjects = getPublishedProjects()
+  const index = publishedProjects.findIndex((item) => item.id === project.id)
+  if (index < 0 || publishedProjects.length < 2) return undefined
+  return publishedProjects[(index + 1) % publishedProjects.length]
 }

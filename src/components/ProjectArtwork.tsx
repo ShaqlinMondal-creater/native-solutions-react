@@ -2,16 +2,20 @@ import type { Project } from '../data/projects'
 
 type ProjectArtworkProps = {
   project: Project
+  imageType?: 'thumbnail' | 'cover'
   loading?: 'eager' | 'lazy'
   sizes?: string
 }
 
 function ProjectArtwork({
   project,
+  imageType = 'thumbnail',
   loading = 'lazy',
-  sizes = '(min-width: 760px) 50vw, 100vw',
+  sizes = '(min-width: 1050px) 33vw, (min-width: 760px) 50vw, 100vw',
 }: ProjectArtworkProps) {
-  const image = project.coverImage ?? project.thumbnail
+  const image = imageType === 'cover'
+    ? project.coverImage ?? project.thumbnail
+    : project.thumbnail
 
   if (!image) {
     const label = project.availability === 'private'
@@ -38,9 +42,15 @@ function ProjectArtwork({
         className="project-artwork-image"
         decoding="async"
         fetchPriority={loading === 'eager' ? 'high' : 'auto'}
+        height={900}
         loading={loading}
         sizes={sizes}
         src={image}
+        style={imageType === 'thumbnail' ? {
+          objectFit: project.thumbnailFit,
+          objectPosition: project.thumbnailPosition,
+        } : undefined}
+        width={1600}
       />
       <span className="project-artwork-caption">Project screenshot</span>
     </div>

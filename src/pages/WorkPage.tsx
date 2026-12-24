@@ -4,16 +4,20 @@ import PageHero from '../components/PageHero'
 import ProjectArtwork from '../components/ProjectArtwork'
 import {
   getProjectCategories,
+  getProjectsByCategory,
   getProjectTypeLabel,
-  projects,
+  type ProjectCategory,
 } from '../data/projects'
 
 function WorkPage() {
-  const [activeFilter, setActiveFilter] = useState('All work')
-  const filters = ['All work', ...getProjectCategories()]
-  const visibleProjects = projects.filter(
-    (project) => activeFilter === 'All work' || project.category === activeFilter,
-  )
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory | null>(null)
+  const filters = getProjectCategories()
+  const visibleProjects = getProjectsByCategory(activeFilter ?? undefined)
+  const gridDensity = visibleProjects.length === 1
+    ? 'is-single'
+    : visibleProjects.length === 2
+      ? 'is-sparse'
+      : ''
 
   return (
     <div className="inner-page work-page">
@@ -30,6 +34,14 @@ function WorkPage() {
             {String(visibleProjects.length).padStart(2, '0')} PROJECTS
           </p>
           <div aria-label="Filter projects by category" className="project-filters" role="group">
+            <button
+              aria-pressed={activeFilter === null}
+              className={activeFilter === null ? 'is-active' : ''}
+              onClick={() => setActiveFilter(null)}
+              type="button"
+            >
+              All work
+            </button>
             {filters.map((filter) => (
               <button
                 aria-pressed={activeFilter === filter}
@@ -44,44 +56,48 @@ function WorkPage() {
           </div>
         </div>
 
-        <div className="work-project-grid">
-          {visibleProjects.map((project, index) => (
-            <article className="work-project-card" data-reveal key={project.slug}>
-              <a
-                aria-label={`View ${project.title} case study`}
-                className="work-project-visual"
-                href={`/work/${project.slug}`}
-              >
-                <ProjectArtwork project={project} />
-                <span className="project-open"><ArrowUpRight aria-hidden="true" size={18} /></span>
-              </a>
-              <div className="work-project-info">
-                <div>
-                  <span className="project-category">{project.category} <i /> {String(index + 1).padStart(2, '0')}</span>
-                  <h2><a href={`/work/${project.slug}`}>{project.title}</a></h2>
-                  <p>{project.shortDescription}</p>
-                  <span className="project-origin-label">
-                    {getProjectTypeLabel(project.projectType)}
-                  </span>
-                  {project.technologies && project.technologies.length > 0 && (
-                    <ul aria-label="Technologies" className="project-tag-list">
-                      {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                    </ul>
-                  )}
-                  {project.availability === 'private' && (
-                    <span className="project-status-note">Private project · no public demo</span>
-                  )}
-                  {project.availability === 'offline' && (
-                    <span className="project-status-note">Live link currently unavailable</span>
-                  )}
-                </div>
-                <a className="project-text-link" href={`/work/${project.slug}`}>
-                  View case study <ArrowRight aria-hidden="true" size={15} />
+        {visibleProjects.length > 0 ? (
+          <div className={`work-project-grid${gridDensity ? ` ${gridDensity}` : ''}`}>
+            {visibleProjects.map((project, index) => (
+              <article className="work-project-card" data-reveal key={project.slug}>
+                <a
+                  aria-label={`View ${project.title} case study`}
+                  className="work-project-visual"
+                  href={`/work/${project.slug}`}
+                >
+                  <ProjectArtwork project={project} />
+                  <span className="project-open"><ArrowUpRight aria-hidden="true" size={18} /></span>
                 </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="work-project-info">
+                  <div>
+                    <span className="project-category">{project.category} <i /> {String(index + 1).padStart(2, '0')}</span>
+                    <h2><a href={`/work/${project.slug}`}>{project.title}</a></h2>
+                    <p>{project.shortDescription}</p>
+                    <span className="project-origin-label">
+                      {getProjectTypeLabel(project.projectType)}
+                    </span>
+                    {project.technologies && project.technologies.length > 0 && (
+                      <ul aria-label="Technologies" className="project-tag-list">
+                        {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                      </ul>
+                    )}
+                    {project.availability === 'private' && (
+                      <span className="project-status-note">Private project · no public demo</span>
+                    )}
+                    {project.availability === 'offline' && (
+                      <span className="project-status-note">Live link currently unavailable</span>
+                    )}
+                  </div>
+                  <a className="project-text-link" href={`/work/${project.slug}`}>
+                    View case study <ArrowRight aria-hidden="true" size={15} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="work-empty-state">No projects are currently published.</p>
+        )}
       </section>
 
       <div className="page-container work-page-note">

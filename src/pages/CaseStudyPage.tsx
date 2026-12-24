@@ -3,10 +3,11 @@ import PageHero from '../components/PageHero'
 import ProjectArtwork from '../components/ProjectArtwork'
 import {
   getNextProject,
+  getProjectPosition,
   getProjectTypeLabel,
+  getPublishedProjects,
   getRelatedProjects,
   type Project,
-  projects,
 } from '../data/projects'
 
 function getVideoEmbedUrl(source: string) {
@@ -64,6 +65,7 @@ function ProjectVideo({ project }: { project: Project }) {
 function CaseStudyPage({ project }: { project: Project }) {
   const relatedProjects = getRelatedProjects(project)
   const nextProject = getNextProject(project)
+  const publishedProjects = getPublishedProjects()
   const overview =
     project.overview ?? project.detailedDescription ?? project.shortDescription
   const hasSupplementalScreenshots = Boolean(
@@ -92,12 +94,13 @@ function CaseStudyPage({ project }: { project: Project }) {
 
         <div className="case-study-cover" data-reveal>
           <ProjectArtwork
+            imageType="cover"
             loading="eager"
             project={project}
             sizes="(min-width: 1280px) 1180px, 92vw"
           />
           <span className="case-study-cover-index">
-            {String(project.displayOrder).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            {String(getProjectPosition(project)).padStart(2, '0')} / {String(publishedProjects.length).padStart(2, '0')}
           </span>
         </div>
 
@@ -267,27 +270,29 @@ function CaseStudyPage({ project }: { project: Project }) {
           </div>
         )}
 
-        <section aria-labelledby="related-projects-title" className="related-projects">
-          <div className="related-projects-heading">
-            <p className="eyebrow"><span className="eyebrow-rule" />Continue exploring</p>
-            <h2 id="related-projects-title">Related work</h2>
-          </div>
-          <div className="related-project-grid">
-            {relatedProjects.map((related) => (
-              <a className="related-project-card" href={`/work/${related.slug}`} key={related.id}>
-                <ProjectArtwork project={related} />
-                <span>{related.category}</span>
-                <strong>{related.title}</strong>
-                <ArrowUpRight aria-hidden="true" size={17} />
+        {(relatedProjects.length > 0 || nextProject) && (
+          <section aria-labelledby="related-projects-title" className="related-projects">
+            <div className="related-projects-heading">
+              <p className="eyebrow"><span className="eyebrow-rule" />Continue exploring</p>
+              <h2 id="related-projects-title">Related work</h2>
+            </div>
+            <div className="related-project-grid">
+              {relatedProjects.map((related) => (
+                <a className="related-project-card" href={`/work/${related.slug}`} key={related.id}>
+                  <ProjectArtwork project={related} />
+                  <span>{related.category}</span>
+                  <strong>{related.title}</strong>
+                  <ArrowUpRight aria-hidden="true" size={17} />
+                </a>
+              ))}
+            </div>
+            {nextProject && nextProject.id !== project.id && (
+              <a className="next-project-link" href={`/work/${nextProject.slug}`}>
+                Next project <span>{nextProject.title}</span><ArrowRight aria-hidden="true" size={16} />
               </a>
-            ))}
-          </div>
-          {nextProject && nextProject.id !== project.id && (
-            <a className="next-project-link" href={`/work/${nextProject.slug}`}>
-              Next project <span>{nextProject.title}</span><ArrowRight aria-hidden="true" size={16} />
-            </a>
-          )}
-        </section>
+            )}
+          </section>
+        )}
 
         <section className="page-cta-section case-study-cta" data-reveal>
           <div>

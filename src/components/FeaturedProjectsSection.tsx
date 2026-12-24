@@ -4,6 +4,11 @@ import ProjectArtwork from './ProjectArtwork'
 
 function FeaturedProjectsSection() {
   const featuredProjects = getFeaturedProjects()
+  const gridDensity = featuredProjects.length === 1
+    ? 'is-single'
+    : featuredProjects.length === 2
+      ? 'is-sparse'
+      : ''
 
   return (
     <section aria-labelledby="featured-projects-title" className="featured-projects-section">
@@ -26,40 +31,41 @@ function FeaturedProjectsSection() {
           </p>
         </div>
 
-        <div className="featured-project-grid">
-          {featuredProjects.map((project, index) => (
-            <article
-              className={`featured-project-card featured-project-card-${index + 1}`}
-              data-reveal
-              key={project.slug}
-            >
-              <a
-                aria-label={`View ${project.title} case study`}
-                className="featured-project-visual"
-                href={`/work/${project.slug}`}
+        {featuredProjects.length > 0 ? (
+          <div className={`featured-project-grid${gridDensity ? ` ${gridDensity}` : ''}`}>
+            {featuredProjects.map((project) => (
+              <article
+                className="featured-project-card"
+                data-reveal
+                key={project.slug}
               >
-                <ProjectArtwork
-                  project={project}
-                  sizes="(min-width: 760px) 90vw, 100vw"
-                />
-                <span className="project-open"><ArrowUpRight aria-hidden="true" size={18} /></span>
-              </a>
-              <div className="featured-project-copy">
-                <div>
-                  <span className="project-category">{project.category}</span>
-                  <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
-                  <p>{project.shortDescription}</p>
-                  <span className="project-origin-label">
-                    {getProjectTypeLabel(project.projectType)}
-                  </span>
-                </div>
-                <a className="project-text-link" href={`/work/${project.slug}`}>
-                  View case study <ArrowRight aria-hidden="true" size={15} />
+                <a
+                  aria-label={`View ${project.title} case study`}
+                  className="featured-project-visual"
+                  href={`/work/${project.slug}`}
+                >
+                  <ProjectArtwork project={project} />
+                  <span className="project-open"><ArrowUpRight aria-hidden="true" size={18} /></span>
                 </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="featured-project-copy">
+                  <div>
+                    <span className="project-category">{project.category}</span>
+                    <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
+                    <p>{project.shortDescription}</p>
+                    <span className="project-origin-label">
+                      {getProjectTypeLabel(project.projectType)}
+                    </span>
+                  </div>
+                  <a className="project-text-link" href={`/work/${project.slug}`}>
+                    View case study <ArrowRight aria-hidden="true" size={15} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="featured-project-empty">No projects are currently featured.</p>
+        )}
 
         <a className="button button-secondary featured-projects-cta" href="/work">
           View all projects <ArrowRight aria-hidden="true" size={16} />
