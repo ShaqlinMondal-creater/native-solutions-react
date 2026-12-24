@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import PageHero from '../components/PageHero'
+import TechnologyIcon from '../components/TechnologyIcon'
 import type { Service } from '../data/services'
 
 type ServiceDetailPageProps = {
@@ -41,7 +42,9 @@ function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             <h2>Tools chosen for<br /><em>the problem at hand.</em></h2>
           </div>
           <div className="technology-tags">
-            {service.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+            {service.technologies.map((technology) => (
+              <TechnologyIcon key={technology} name={technology} />
+            ))}
           </div>
         </section>
 

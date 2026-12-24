@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import ProjectArtwork from '../components/ProjectArtwork'
+import TechnologyIcon from '../components/TechnologyIcon'
 import {
   getProjectCategories,
   getProjectsByCategory,
@@ -78,7 +79,9 @@ function WorkPage() {
                     </span>
                     {project.technologies && project.technologies.length > 0 && (
                       <ul aria-label="Technologies" className="project-tag-list">
-                        {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                        {project.technologies.map((technology) => (
+                          <li key={technology}><TechnologyIcon name={technology} /></li>
+                        ))}
                       </ul>
                     )}
                     {project.availability === 'private' && (

@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, PencilLine } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import ProjectArtwork from '../components/ProjectArtwork'
+import TechnologyIcon from '../components/TechnologyIcon'
 import {
   getNextProject,
   getProjectPosition,
@@ -66,8 +67,22 @@ function CaseStudyPage({ project }: { project: Project }) {
   const relatedProjects = getRelatedProjects(project)
   const nextProject = getNextProject(project)
   const publishedProjects = getPublishedProjects()
+  const draft = project.caseStudyDraft
   const overview =
     project.overview ?? project.detailedDescription ?? project.shortDescription
+  const objectives = project.businessObjectives?.length
+    ? project.businessObjectives
+    : draft?.objective
+      ? [draft.objective]
+      : []
+  const challenge = project.challenges ?? draft?.challenge
+  const solution = project.solutions ?? draft?.solution
+  const featureFocus = project.keyFeatures?.length
+    ? project.keyFeatures
+    : draft?.featureFocus
+  const featureFocusIsDraft = !project.keyFeatures?.length && Boolean(draft?.featureFocus?.length)
+  const experience = project.uxDesignApproach ?? draft?.experience
+  const approach = project.developmentApproach ?? draft?.approach
   const hasSupplementalScreenshots = Boolean(
     project.gallery?.length ||
     (project.desktopScreenshot &&
@@ -112,6 +127,15 @@ function CaseStudyPage({ project }: { project: Project }) {
             </h2>
             <p>{overview}</p>
             <p className="case-study-attribution">{project.attribution}</p>
+            {draft?.status === 'editable-demo' && (
+              <aside className="case-study-draft-note">
+                <PencilLine aria-hidden="true" size={15} />
+                <div>
+                  <strong>Editable case-study draft</strong>
+                  <p>Additional narrative is based on available portfolio notes; verify implementation details before publication.</p>
+                </div>
+              </aside>
+            )}
           </div>
           <aside aria-label="Project summary" className="case-study-facts">
             <div>
@@ -137,41 +161,46 @@ function CaseStudyPage({ project }: { project: Project }) {
           </aside>
         </section>
 
-        {(project.businessObjectives || project.challenges || project.solutions) && (
+        {(objectives.length > 0 || challenge || solution) && (
           <section aria-label="Project narrative" className="case-study-narrative">
-            {project.challenges && (
+            {challenge && (
               <article data-reveal>
                 <p className="eyebrow"><span className="eyebrow-rule" />Challenge</p>
                 <h2>What needed<br /><em>to be solved.</em></h2>
-                <p>{project.challenges}</p>
+                <p>{challenge}</p>
               </article>
             )}
-            {project.solutions && (
+            {solution && (
               <article data-reveal>
                 <p className="eyebrow"><span className="eyebrow-rule" />Solution</p>
                 <h2>A considered<br /><em>way forward.</em></h2>
-                <p>{project.solutions}</p>
+                <p>{solution}</p>
               </article>
             )}
-            {project.businessObjectives && project.businessObjectives.length > 0 && (
+            {objectives.length > 0 && (
               <article className="case-study-objectives" data-reveal>
-                <p className="eyebrow"><span className="eyebrow-rule" />Objectives</p>
+                <p className="eyebrow"><span className="eyebrow-rule" />Business objective</p>
                 <ul className="case-study-list">
-                  {project.businessObjectives.map((objective) => <li key={objective}>{objective}</li>)}
+                  {objectives.map((objective) => <li key={objective}>{objective}</li>)}
                 </ul>
               </article>
             )}
           </section>
         )}
 
-        {project.keyFeatures && project.keyFeatures.length > 0 && (
+        {featureFocus && featureFocus.length > 0 && (
           <section aria-labelledby="case-study-features-title" className="case-study-features">
             <div className="case-study-section-heading" data-reveal>
-              <p className="eyebrow"><span className="eyebrow-rule" />Confirmed functionality</p>
-              <h2 id="case-study-features-title">What it includes.</h2>
+              <p className="eyebrow">
+                <span className="eyebrow-rule" />
+                {featureFocusIsDraft ? 'Editable feature focus' : 'Project functionality'}
+              </p>
+              <h2 id="case-study-features-title">
+                {featureFocusIsDraft ? 'Scope to confirm.' : 'What it includes.'}
+              </h2>
             </div>
             <ul className="case-feature-grid">
-              {project.keyFeatures.map((feature, index) => (
+              {featureFocus.map((feature, index) => (
                 <li data-reveal key={feature}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{feature}</h3>
@@ -181,13 +210,22 @@ function CaseStudyPage({ project }: { project: Project }) {
           </section>
         )}
 
-        {project.developmentApproach && (
-          <section aria-labelledby="case-study-approach-title" className="case-study-approach" data-reveal>
-            <div>
-              <p className="eyebrow"><span className="eyebrow-rule" />Design & development</p>
-              <h2 id="case-study-approach-title">Built with<br /><em>intention.</em></h2>
-            </div>
-            <p>{project.developmentApproach}</p>
+        {(experience || approach) && (
+          <section aria-label="User experience and development approach" className="case-study-approach" data-reveal>
+            {experience && (
+              <div className="case-study-approach-panel">
+                <p className="eyebrow"><span className="eyebrow-rule" />User experience & interface</p>
+                <h2>Designed around<br /><em>the real workflow.</em></h2>
+                <p>{experience}</p>
+              </div>
+            )}
+            {approach && (
+              <div className="case-study-approach-panel">
+                <p className="eyebrow"><span className="eyebrow-rule" />Development approach</p>
+                <h3>Implementation notes</h3>
+                <p>{approach}</p>
+              </div>
+            )}
           </section>
         )}
 
@@ -235,9 +273,11 @@ function CaseStudyPage({ project }: { project: Project }) {
         {project.technologies && project.technologies.length > 0 && (
           <section aria-label="Technology stack" className="case-study-tech" data-reveal>
             <p className="eyebrow"><span className="eyebrow-rule" />Technology stack</p>
-            <div className="technology-tags">
-              {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
+            <ul className="technology-tags technology-icon-grid">
+              {project.technologies.map((technology) => (
+                <li key={technology}><TechnologyIcon name={technology} /></li>
+              ))}
+            </ul>
           </section>
         )}
 

@@ -7,6 +7,7 @@ import ProcessSection from './components/ProcessSection'
 import ServicesSection from './components/ServicesSection'
 import SiteFooter from './components/SiteFooter'
 import SiteNavigation from './components/SiteNavigation'
+import TechnologyStackSection from './components/TechnologyStackSection'
 import AboutPage from './pages/AboutPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import ContactPage from './pages/ContactPage'
@@ -207,6 +208,7 @@ function App() {
             <HeroSection />
             <ServicesSection />
             <FeaturedProjectsSection />
+            <TechnologyStackSection />
             <ProcessSection />
             <ContactSection />
           </>

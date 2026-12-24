@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { getFeaturedProjects, getProjectTypeLabel } from '../data/projects'
 import ProjectArtwork from './ProjectArtwork'
+import TechnologyIcon from './TechnologyIcon'
 
 function FeaturedProjectsSection() {
   const featuredProjects = getFeaturedProjects()
@@ -52,6 +53,13 @@ function FeaturedProjectsSection() {
                     <span className="project-category">{project.category}</span>
                     <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
                     <p>{project.shortDescription}</p>
+                    {project.technologies && project.technologies.length > 0 && (
+                      <ul aria-label="Technologies" className="project-tag-list featured-project-tag-list">
+                        {project.technologies.map((technology) => (
+                          <li key={technology}><TechnologyIcon name={technology} /></li>
+                        ))}
+                      </ul>
+                    )}
                     <span className="project-origin-label">
                       {getProjectTypeLabel(project.projectType)}
                     </span>
