@@ -2014,8 +2014,22 @@
     grid-template-columns: 1fr;
   }
 
+  .services-catalog-card {
+    min-height: 210px;
+    padding: 24px;
+  }
+
+  .services-catalog-card h2 {
+    margin-top: 22px;
+  }
+
   .work-project-grid {
     grid-auto-rows: auto;
+    gap: 24px;
+  }
+
+  .featured-project-grid {
+    gap: 24px;
   }
 
   .work-project-card:last-child:nth-child(2n + 1),
@@ -2059,11 +2073,17 @@
 
   .page-cta-section {
     justify-content: center;
+    min-height: 0;
+    gap: 20px;
+    margin-top: 44px;
+    margin-bottom: 48px;
+    padding: 28px;
   }
 
   .work-toolbar {
     align-items: flex-start;
     flex-direction: column;
+    gap: 16px;
   }
 
   .project-filters {
@@ -2083,8 +2103,9 @@
   }
 
   .case-study-cover {
-    min-height: 250px;
-    aspect-ratio: 1.5;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 38px;
   }
 
   .case-study-gallery-grid {
@@ -2131,20 +2152,28 @@
 
   .services-catalog {
     padding-top: 68px;
-    padding-bottom: 76px;
+    padding-bottom: 60px;
   }
 
   .services-catalog-card {
-    min-height: 230px;
-    padding: 22px;
+    min-height: 0;
+    padding: 20px;
   }
 
   .services-catalog-card h2 {
-    margin-top: 25px;
+    margin-top: 19px;
+  }
+
+  .catalog-card-link {
+    padding-top: 14px;
   }
 
   .service-method-grid {
     gap: 35px;
+  }
+
+  .service-method-section {
+    padding-block: 56px;
   }
 
   .service-detail-content {
@@ -2185,8 +2214,41 @@
     flex-direction: column;
   }
 
+  .project-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 7px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .project-filters button {
+    flex: 0 0 auto;
+  }
+
+  .work-project-grid,
+  .featured-project-grid {
+    gap: 21px;
+  }
+
+  .featured-projects-section {
+    padding-block: 58px;
+  }
+
+  .home-technology-stack {
+    padding-block: 48px;
+  }
+
   .case-study-content {
     padding-top: 28px;
+  }
+
+  .case-study-cover {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 34px;
   }
 
   .case-study-hero.page-hero {
@@ -2252,19 +2314,64 @@
   }
 
   .about-introduction {
-    padding-block: 62px;
+    padding-block: 52px;
+  }
+
+  .about-mission-section,
+  .about-values-section,
+  .about-choice-section,
+  .about-philosophy,
+  .about-methodology,
+  .about-expertise {
+    padding-block: 52px;
   }
 
   .about-values-grid article {
-    min-height: 170px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .about-values-grid h3,
+  .about-choice-grid h3 {
+    margin-top: 18px;
+  }
+
+  .about-choice-grid article {
+    min-height: 0;
+    padding: 20px;
   }
 
   .contact-page-layout {
     padding-top: 45px;
+    padding-bottom: 60px;
   }
 
   .form-submit-row .button {
     width: 100%;
+  }
+}
+
+@media (min-width: 380px) and (max-width: 540px) {
+  .services-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-catalog-card {
+    padding: 17px 15px;
+  }
+
+  .services-catalog-card h2 {
+    font-size: 19px;
+  }
+
+  .services-catalog-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .catalog-card-link {
+    gap: 5px;
+    font-size: 12px;
   }
 }
 

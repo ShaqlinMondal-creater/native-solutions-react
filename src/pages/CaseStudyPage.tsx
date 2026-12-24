@@ -336,8 +336,8 @@ function CaseStudyPage({ project }: { project: Project }) {
 
         <section className="page-cta-section case-study-cta" data-reveal>
           <div>
-            <p className="eyebrow"><span className="eyebrow-rule" />Your next project</p>
-            <h2>Let’s build<br /><em>what’s next.</em></h2>
+            <p className="eyebrow"><span className="eyebrow-rule" />Have a related challenge?</p>
+            <h2>Let’s talk about<br /><em>your next project.</em></h2>
           </div>
           <a className="button button-primary" href="/contact">
             Start a project <ArrowRight aria-hidden="true" size={17} />

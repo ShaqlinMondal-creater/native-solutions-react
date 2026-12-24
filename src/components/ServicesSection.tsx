@@ -40,8 +40,8 @@ function ServicesSection() {
           <em>built with intent.</em>
         </h2>
         <p className="section-description">
-          From a single workflow to an entire platform, we bring strategy,
-          design, and engineering together to solve meaningful problems.
+          We work with your team to prioritize the problem, define a practical
+          scope, and connect design and engineering through delivery.
         </p>
       </div>
 

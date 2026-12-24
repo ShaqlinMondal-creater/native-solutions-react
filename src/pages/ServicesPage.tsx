@@ -16,7 +16,7 @@ function ServicesPage() {
       <section aria-label="Our services" className="page-container services-catalog">
         <div className="services-catalog-intro" data-reveal>
           <span className="page-index">01 — CAPABILITIES</span>
-          <p>From a new customer experience to the systems behind it, explore the ways we can help.</p>
+          <p>Choose the capability closest to your current need—from a clearer customer journey to the systems that support daily operations.</p>
         </div>
         <div className="services-catalog-grid">
           {services.map((service) => (

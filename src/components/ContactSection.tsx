@@ -24,8 +24,8 @@ function ContactSection() {
             What’s <em>Next.</em>
           </h2>
           <p className="contact-description">
-            Have a challenge worth solving? Tell us what you’re building and
-            where you want to go. We’ll start with a thoughtful conversation.
+            Share the problem, who it affects, and what a better outcome would
+            look like. We’ll use that context to plan a useful next conversation.
           </p>
           <a className="button button-primary contact-cta" href="/contact">
             Start a project

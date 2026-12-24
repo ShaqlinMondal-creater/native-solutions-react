@@ -294,7 +294,7 @@
   margin: 27px 0 0;
   animation: rise-in 850ms 460ms both cubic-bezier(0.2, 0.7, 0.2, 1);
   color: #5d6570;
-  font-size: clamp(14px, 1.3vw, 16px);
+  font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.8;
 }
 
@@ -1156,7 +1156,7 @@
   max-width: 290px;
   margin: 0 0 20px;
   color: #69717c;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -1799,6 +1799,43 @@
     color: var(--blue);
     font-weight: 620;
   }
+
+  .hero-section {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 128px;
+    padding-bottom: 28px;
+  }
+
+  .hero-grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    perspective: none;
+  }
+
+  .hero-copy {
+    max-width: 720px;
+  }
+
+  .hero-visual {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(84vw, 580px);
+    aspect-ratio: 1.55;
+    justify-self: center;
+    margin: 24px auto 0;
+    opacity: 1;
+  }
+
+  .scroll-cue {
+    position: static;
+    align-self: flex-start;
+    margin: 14px clamp(24px, 5vw, 60px) 0;
+    transform: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1820,11 +1857,10 @@
   }
 
   .hero-section {
-    min-height: 900px;
-    min-height: max(840px, 100svh);
+    min-height: 0;
     align-items: flex-start;
-    padding-top: 145px;
-    padding-bottom: 90px;
+    padding-top: 118px;
+    padding-bottom: 24px;
   }
 
   .hero-grid {
@@ -1849,12 +1885,15 @@
   }
 
   .hero-visual {
-    position: absolute;
-    right: 3%;
-    bottom: 35px;
-    width: min(76vw, 435px);
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 430px);
+    aspect-ratio: 1.5;
+    justify-self: center;
+    margin: 22px auto 0;
     z-index: 0;
-    opacity: 0.78;
+    opacity: 1;
   }
 
   .hero-note {
@@ -1862,8 +1901,9 @@
   }
 
   .scroll-cue {
-    bottom: 19px;
-    left: 24px;
+    position: static;
+    align-self: flex-start;
+    margin: 14px 24px 0;
     transform: none;
   }
 
@@ -1947,9 +1987,9 @@
   }
 
   .hero-section {
-    min-height: 860px;
-    min-height: max(820px, 100svh);
-    padding-top: 129px;
+    min-height: 0;
+    padding-top: 108px;
+    padding-bottom: 22px;
   }
 
   .hero-eyebrow {
@@ -1963,12 +2003,12 @@
   }
 
   .hero-title {
-    font-size: clamp(44px, 11.6vw, 59px);
+    font-size: clamp(35px, 9.5vw, 46px);
   }
 
   .hero-description {
     max-width: 355px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .hero-actions {
@@ -1980,7 +2020,7 @@
     min-height: 47px;
     gap: 11px;
     padding-inline: 14px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .button-secondary {
@@ -1999,10 +2039,12 @@
   }
 
   .hero-visual {
-    right: -2%;
-    bottom: 42px;
-    width: min(91vw, 400px);
-    opacity: 0.72;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 390px);
+    aspect-ratio: 1.5;
+    margin-top: 20px;
+    opacity: 1;
   }
 
   .interface-caption {
@@ -2024,16 +2066,16 @@
   }
 
   .section-description {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .services-section {
-    padding-top: 91px;
-    padding-bottom: 92px;
+    padding-top: 66px;
+    padding-bottom: 68px;
   }
 
   .section-intro {
-    margin-bottom: 31px;
+    margin-bottom: 26px;
   }
 
   .service-grid {
@@ -2042,17 +2084,20 @@
   }
 
   .service-card {
-    min-height: 205px;
-    padding: 19px 19px 17px;
+    min-height: 0;
+    padding: 18px;
   }
 
   .service-card h3 {
-    margin-top: 25px;
-    font-size: 16px;
+    margin-top: 19px;
+    font-size: 15px;
   }
 
   .service-card p {
     max-width: 340px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .process-section {
@@ -2072,12 +2117,12 @@
   }
 
   .contact-section {
-    padding-block: 69px;
+    padding-block: 50px;
   }
 
   .contact-panel {
-    min-height: 465px;
-    padding: 37px 24px 56px;
+    min-height: 0;
+    padding: 32px 22px 48px;
   }
 
   .contact-content h2 {
@@ -2086,13 +2131,13 @@
 
   .contact-description {
     max-width: 340px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .contact-cta {
     min-height: 47px;
     margin-top: 20px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .contact-art {
@@ -2139,6 +2184,27 @@
 
   .brand-intro .intro-wordmark {
     font-size: 16px;
+  }
+}
+
+@media (min-width: 380px) and (max-width: 540px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .service-card {
+    padding: 15px 14px 14px;
+  }
+
+  .service-card h3 {
+    margin-top: 17px;
+    font-size: 15px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    line-height: 1.55;
   }
 }
 

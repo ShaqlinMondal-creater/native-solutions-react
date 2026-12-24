@@ -75,8 +75,8 @@ function HeroSection() {
             </span>
           </h1>
           <p className="hero-description">
-            We design and build websites, web applications, SaaS platforms, and
-            responsive digital products that help businesses move forward.
+            We help businesses shape and build customer-facing websites,
+            internal tools, and integrations around the way their teams work.
           </p>
           <div className="hero-actions">
             <a className="button button-primary magnetic" data-magnetic href="/contact">
