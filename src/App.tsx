@@ -16,6 +16,7 @@ import ServiceDetailPage from './pages/ServiceDetailPage'
 import ServicesPage from './pages/ServicesPage'
 import WorkPage from './pages/WorkPage'
 import { getProjectBySlug } from './data/projects'
+import { applySeoMetadata, getSeoMetadata } from './data/seo'
 import { getServiceBySlug } from './data/services'
 import { usePageMotion } from './hooks/usePageMotion'
 import './App.css'
@@ -64,49 +65,11 @@ function getPage(pathname: string) {
   return { component: 'not-found' as const }
 }
 
-function getPageMeta(page: ReturnType<typeof getPage>) {
-  switch (page.component) {
-    case 'home':
-      return {
-        title: 'Native Solutions — Digital Engineering Studio',
-        description: 'Websites, custom software, SaaS and internal systems shaped around business requirements and the people who use them.',
-      }
-    case 'services':
-      return {
-        title: 'Digital Engineering Services | Native Solutions',
-        description: 'Explore digital products and development services shaped around business needs, from public websites to operational software.',
-      }
-    case 'service-detail':
-      return {
-        title: `${page.service.title} | Native Solutions`,
-        description: page.service.description,
-      }
-    case 'work':
-      return {
-        title: 'Our Work | Native Solutions',
-        description: "Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' studio projects, with original context and contribution.",
-      }
-    case 'case-study':
-      return {
-        title: `${page.project.title} | Work | Native Solutions`,
-        description: page.project.shortDescription,
-      }
-    case 'about':
-      return {
-        title: 'About Native Solutions | Digital Engineering Studio',
-        description: 'Native Solutions is an independent digital engineering studio focused on websites, custom software and connected business systems.',
-      }
-    case 'contact':
-      return {
-        title: 'Project Enquiry | Native Solutions',
-        description: 'Review the information that can help shape your project scope. Online project enquiries are not open yet.',
-      }
-    case 'not-found':
-      return {
-        title: 'Page Not Found | Native Solutions',
-        description: 'The requested Native Solutions page could not be found.',
-      }
-  }
+function getSeoPath(page: ReturnType<typeof getPage>, pathname: string) {
+  if (page.component === 'service-detail') return `/services/${page.service.slug}`
+  if (page.component === 'case-study') return `/work/${page.project.slug}`
+  if (page.component === 'not-found') return pathname
+  return page.component === 'home' ? '/' : `/${page.component}`
 }
 
 function App() {
@@ -121,6 +84,7 @@ function App() {
   const previousPathname = useRef(pathname)
 
   usePageMotion(pageRef, route.href)
+  const seoMetadata = getSeoMetadata(getSeoPath(page, pathname))
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
@@ -137,15 +101,9 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const meta = getPageMeta(page)
     const shouldFocusPageHeading = previousPathname.current !== pathname
     previousPathname.current = pathname
-    document.title = meta.title
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', meta.description)
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute(
-      'href',
-      `${window.location.origin}${pathname}`,
-    )
+    applySeoMetadata(seoMetadata)
 
     let frame = 0
     frame = window.requestAnimationFrame(() => {
@@ -160,7 +118,7 @@ function App() {
       }
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [page, pathname, route.href, route.restoreY, url.hash])
+  }, [page, pathname, route.href, route.restoreY, seoMetadata, url.hash])
 
   const handleAppClick = (event: MouseEvent<HTMLDivElement>) => {
     if (
