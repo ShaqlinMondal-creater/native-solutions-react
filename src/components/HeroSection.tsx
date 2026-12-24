@@ -38,10 +38,10 @@ function HeroSection() {
       const bounds = section.getBoundingClientRect()
       const normalizedX = (event.clientX - bounds.left) / bounds.width - 0.5
       const normalizedY = (event.clientY - bounds.top) / bounds.height - 0.5
-      moveX(normalizedX * 14)
-      moveY(normalizedY * 10)
-      tiltX(normalizedY * -5)
-      tiltY(normalizedX * 7)
+      moveX(normalizedX * 9)
+      moveY(normalizedY * 7)
+      tiltX(normalizedY * -3.2)
+      tiltY(normalizedX * 4.5)
     }
     const onPointerLeave = () => {
       moveX(0)
@@ -60,62 +60,23 @@ function HeroSection() {
   }, [])
 
   return (
-    <>
-      <style>{`
-        .hero-visual {
-          perspective: 900px;
-        }
-        .hero-artwork {
-          transform-style: preserve-3d;
-          will-change: transform;
-        }
-        .static-emblem {
-          animation: hero-ambient-breathe 9s ease-in-out infinite;
-        }
-        .hero-metal-reflection {
-          opacity: 0;
-          animation: hero-metal-reflection 7s 1.4s ease-in-out infinite;
-        }
-        @keyframes hero-ambient-breathe {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(0, -3px, 8px) scale(1.008); }
-        }
-        @keyframes hero-metal-reflection {
-          0%, 18% { opacity: 0; transform: translateX(-52px); }
-          28% { opacity: .38; }
-          46% { opacity: .18; }
-          58%, 100% { opacity: 0; transform: translateX(52px); }
-        }
-        @media (hover: none), (pointer: coarse) {
-          .static-emblem {
-            animation-duration: 11s;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-artwork,
-          .static-emblem,
-          .hero-metal-reflection {
-            animation: none !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
-      <section aria-labelledby="hero-title" className="hero-section" id="top" ref={sectionRef}>
+    <section aria-labelledby="hero-title" className="hero-section" id="top" ref={sectionRef}>
       <div className="hero-grid page-container">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">
             <span className="eyebrow-rule" />
-            Software engineering · Digital solutions
+            Digital products, engineered for progress
           </p>
           <h1 className="hero-title" id="hero-title">
             <span>Engineering</span>
-            <span className="hero-title-second">
-              Digital <em>Excellence.</em>
+            <span>Digital experiences</span>
+            <span className="hero-title-final">
+              that move <em>businesses</em> forward.
             </span>
           </h1>
           <p className="hero-description">
-            We design and develop intelligent digital experiences, scalable
-            software and modern business solutions.
+            We design and build websites, web applications, SaaS platforms, and
+            responsive digital products that help businesses move forward.
           </p>
           <div className="hero-actions">
             <a className="button button-primary magnetic" data-magnetic href="#contact">
@@ -132,50 +93,111 @@ function HeroSection() {
         </div>
 
         <div className="hero-visual" ref={artworkRef}>
-          <div aria-hidden="true" className="visual-floor" />
           <div
-            aria-label="Native Solutions emblem"
-            className="hero-artwork"
+            aria-label="Layered previews of responsive websites, applications, and digital platforms"
+            className="interface-stage"
             role="img"
           >
-            <svg
-              aria-hidden="true"
-              className="static-emblem"
-              viewBox="0 0 100 100"
-            >
-              <defs>
-                <linearGradient id="hero-titanium" x1="13" y1="18" x2="88" y2="82" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#ffffff" />
-                  <stop offset=".42" stopColor="#78828f" />
-                  <stop offset=".68" stopColor="#e7ebef" />
-                  <stop offset="1" stopColor="#9098a4" />
-                </linearGradient>
-                <linearGradient id="hero-blue-reflection" x1="0" x2="1">
-                  <stop stopColor="#254bff" stopOpacity="0" />
-                  <stop offset=".5" stopColor="#5574ff" stopOpacity=".46" />
-                  <stop offset="1" stopColor="#254bff" stopOpacity="0" />
-                </linearGradient>
-                <mask id="hero-logo-mask" maskUnits="userSpaceOnUse" x="10" y="10" width="80" height="80">
-                  <path d="M17 76V24l34 52V24" fill="none" stroke="#fff" strokeWidth="5.6" strokeLinecap="square" strokeLinejoin="bevel" />
-                  <path d="M83 31c-7-8-16-11-25-10-12 1-19 8-19 16 0 17 35 10 35 26 0 9-9 16-21 17-11 0-19-4-25-11" fill="none" stroke="#fff" strokeWidth="5.6" strokeLinecap="round" strokeLinejoin="round" />
-                </mask>
-              </defs>
-              <path d="M17 76V24l34 52V24" fill="none" stroke="url(#hero-titanium)" strokeWidth="5.6" strokeLinecap="square" strokeLinejoin="bevel" />
-              <path d="M83 31c-7-8-16-11-25-10-12 1-19 8-19 16 0 17 35 10 35 26 0 9-9 16-21 17-11 0-19-4-25-11" fill="none" stroke="url(#hero-titanium)" strokeWidth="5.6" strokeLinecap="round" strokeLinejoin="round" />
-              <rect className="hero-metal-reflection" width="34" height="80" x="-12" y="10" fill="url(#hero-blue-reflection)" mask="url(#hero-logo-mask)" />
-            </svg>
+            <div aria-hidden="true" className="interface-orbit interface-orbit-one" />
+            <div aria-hidden="true" className="interface-orbit interface-orbit-two" />
+
+            <div className="interface-window interface-dashboard">
+              <div className="window-bar">
+                <span className="window-controls"><i /><i /><i /></span>
+                <span className="window-address">native / platform</span>
+                <span className="window-menu">•••</span>
+              </div>
+              <div className="dashboard-body">
+                <aside className="dashboard-sidebar">
+                  <span className="sidebar-mark">N</span>
+                  <span className="sidebar-item is-current"><i /></span>
+                  <span className="sidebar-item"><i /></span>
+                  <span className="sidebar-item"><i /></span>
+                  <span className="sidebar-item"><i /></span>
+                  <span className="sidebar-foot"><i /></span>
+                </aside>
+                <div className="dashboard-main">
+                  <div className="dashboard-heading">
+                    <div>
+                      <span className="ui-kicker">WORKSPACE</span>
+                      <strong>Platform overview</strong>
+                    </div>
+                    <span className="ui-avatar">NS</span>
+                  </div>
+                  <div className="dashboard-summary">
+                    <div className="summary-card summary-card-wide">
+                      <span className="ui-kicker">SYSTEM HEALTH</span>
+                      <span className="summary-line summary-line-long" />
+                      <div className="summary-bars">
+                        <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+                      </div>
+                    </div>
+                    <div className="summary-card">
+                      <span className="ui-kicker">ACTIVE WORKFLOWS</span>
+                      <span className="summary-line" />
+                      <span className="summary-line summary-line-short" />
+                      <span className="summary-status"><i /> Running smoothly</span>
+                    </div>
+                  </div>
+                  <div className="dashboard-lower">
+                    <div className="activity-card">
+                      <span className="ui-kicker">ACTIVITY</span>
+                      <svg aria-hidden="true" viewBox="0 0 260 76" preserveAspectRatio="none">
+                        <path className="chart-gridline" d="M0 16H260M0 40H260M0 64H260" />
+                        <path className="chart-area" d="M0 58C20 52 24 59 42 46S69 50 86 37 109 43 128 29 154 42 174 23 205 35 222 16 243 24 260 7V76H0Z" />
+                        <path className="chart-line" d="M0 58C20 52 24 59 42 46S69 50 86 37 109 43 128 29 154 42 174 23 205 35 222 16 243 24 260 7" />
+                      </svg>
+                    </div>
+                    <div className="activity-list">
+                      <span className="ui-kicker">RECENT ACTIVITY</span>
+                      <span><i /> Interface updated</span>
+                      <span><i /> New workflow added</span>
+                      <span><i /> Integration connected</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="interface-window interface-commerce">
+              <div className="commerce-image">
+                <span className="commerce-art-shape" />
+                <span className="commerce-art-line" />
+                <span className="commerce-art-dot" />
+              </div>
+              <div className="commerce-copy">
+                <span className="ui-kicker">DIGITAL STOREFRONT</span>
+                <span className="commerce-title-line" />
+                <span className="commerce-copy-line" />
+              </div>
+              <span className="commerce-action"><ArrowRight aria-hidden="true" size={13} /></span>
+            </div>
+
+            <div className="interface-window interface-mobile">
+              <div className="mobile-speaker" />
+              <div className="mobile-topline"><span>9:41</span><i /></div>
+              <div className="mobile-brand"><i /> <span /></div>
+              <div className="mobile-hero-art">
+                <i /><i /><i />
+              </div>
+              <span className="mobile-title-line" />
+              <span className="mobile-copy-line" />
+              <span className="mobile-copy-line mobile-copy-short" />
+              <span className="mobile-button" />
+              <div className="mobile-nav"><i /><i /><i /></div>
+            </div>
+
+            <span aria-hidden="true" className="interface-caption">
+              DIGITAL SYSTEMS <i /> BUILT TO SCALE
+            </span>
           </div>
-          <span className="visual-coordinate" aria-hidden="true">
-            NS — 01 / 04
-          </span>
         </div>
       </div>
       <a aria-label="Scroll to services" className="scroll-cue" href="#services">
         <span>Scroll to discover</span>
         <ArrowDown aria-hidden="true" size={15} />
       </a>
-      </section>
-    </>
+    </section>
   )
 }
 
