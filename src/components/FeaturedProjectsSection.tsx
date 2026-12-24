@@ -21,14 +21,15 @@ function FeaturedProjectsSection() {
               Selected work
             </p>
             <h2 className="section-title" id="featured-projects-title">
-              Built for the
+              Real projects.
               <br />
-              <em>real world.</em>
+              <em>Practical solutions.</em>
             </h2>
           </div>
           <p className="section-description">
-            Independent projects and professional portfolio work, presented
-            separately from Native Solutions client engagements.
+            Explore independent products, professional development work and our
+            own studio projects across commerce, SaaS, business systems and
+            digital experiences.
           </p>
         </div>
 
@@ -72,7 +73,7 @@ function FeaturedProjectsSection() {
             ))}
           </div>
         ) : (
-          <p className="featured-project-empty">No projects are currently featured.</p>
+          <p className="featured-project-empty">No featured projects are available right now.</p>
         )}
 
         <a className="button button-secondary featured-projects-cta" href="/work">

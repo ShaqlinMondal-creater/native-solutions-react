@@ -16,19 +16,20 @@ function ContactSection() {
         <div className="contact-content">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            Native Solutions · Project enquiries
+            Let’s build
           </p>
           <h2 id="contact-title">
-            Let’s Build
+            Have a digital
             <br />
-            What’s <em>Next.</em>
+            project <em>in mind?</em>
           </h2>
           <p className="contact-description">
-            Share the problem, who it affects, and what a better outcome would
-            look like. We’ll use that context to plan a useful next conversation.
+            A new website, an application, or a better way to run your business
+            — start with what you need, and we can work out the right technical
+            direction.
           </p>
           <a className="button button-primary contact-cta" href="/contact">
-            Start a project
+            Discuss your project
             <ArrowUpRight aria-hidden="true" size={17} />
           </a>
         </div>

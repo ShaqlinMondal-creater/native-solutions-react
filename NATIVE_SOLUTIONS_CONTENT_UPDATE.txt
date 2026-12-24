@@ -1,0 +1,713 @@
+NATIVE SOLUTIONS — FINAL CONTENT & POLISH SPECIFICATION
+Version 1.0 | 24 December 2026
+Source reviewed: ShaqlinMondal-creater/native-solutions-react, main
+Commit: 40e97cacd7ba3f6d27e245fd36a7c4db64aaa764
+Current deployment: https://native-solutions-react.vercel.app/
+
+PURPOSE
+This is the copy and implementation reference for the final pre-SEO refinement. Apply the actual English copy below to the existing React application. This document is not public website content; only the explicitly labeled copy belongs on the website. The studio builds Laravel + React products, business software and websites. Present capability confidently without inventing agency clients, team size, testimonials, years of agency operation, revenue, outcomes, performance scores, or guarantees. Portfolio work retains its true independent/professional/studio attribution.
+
+IMPLEMENTATION CONTRACT
+- Read the current workspace and git status once. Apply changes directly; do not reinitialize, overwrite unrelated work, add unnecessary dependencies, or repeatedly rerender every page. Do not commit or push.
+- Keep the existing Arctic White / Titanium / Electric Blue direction, approved BrandIntro.tsx, logo, footer structure, current hero visual composition, and cinematic motion. Do not reintroduce oversized NS logo or decorative blue line. Preserve navigation, responsive menu, routes, six featured projects, publish/isPublished, featured/displayOrder, thumbnailFit/thumbnailPosition, cover/gallery/media controls and technology icons. Footer copy corrections only.
+- Use src/data/services.ts, src/data/projects.ts and src/data/methodology.ts as existing single sources of truth. Merge by slug; preserve IDs, categories, technology lists, original attribution, media paths and alt text, publish flags, featured flags, display order and availability. Preserve live/repository URLs unless the specific correction below applies. Use fields already present, avoid unnecessary schema changes. Public copy should be the exact content specified below, not commentary about it. Do not add invented project assets or videos.
+- In project records: use Short as shortDescription, Overview as overview (also replace stale detailedDescription if present), Goals as businessObjectives, Consideration as challenges, Scope as solutions, Features as keyFeatures, UX as uxDesignApproach and Engineering as developmentApproach. Omit optional fields that have no entry (including unverified outcomes); do not fill them with placeholder strings. Retain optional videoUrl, videoPoster, desktopScreenshot, mobileScreenshot, coverImage, gallery, liveUrl, githubUrl and outcomes fields in the TypeScript schema for future manual additions. A project with no approved public media should use its existing clearly identified fallback, never a fabricated screenshot.
+- All 22 records below have final copy based on available portfolio facts. Remove their old caseStudyDraft objects and public-facing draft badges/internal instructions; retain optional draft support only if genuinely useful for future unpublished records. Change the shared case-study headings as directed. Thin projects should have shorter narratives and compact layouts, not speculative details.
+- Contact is explicitly frontend-only. Do not invent an email, phone, backend, or success state. Preserve the typed form and its optional onSubmit contract for future Laravel REST API integration. When onSubmit is absent, clearly show that submission is unavailable before any form fields; disable send (and preferably the input fieldsets) with an accessible explanatory note. Do not collect/store/transmit visitor data. Enable normal input/submission only when a real handler is wired.
+- SEO launch (indexing, sitemap, robots, final canonicals, structured data, analytics) is a separate next phase. Preserve current noindex and metadata machinery. Keep descriptive existing page titles or update only to match this copy; do not turn indexing on. Do not claim a deployed custom domain that has not been connected.
+
+============================================================
+01 / HOMEPAGE
+============================================================
+
+HeroSection.tsx
+Eyebrow: DIGITAL ENGINEERING STUDIO
+Headline (preserve deliberate responsive line breaks; use two existing text treatments):
+We build digital products.
+Engineered for real business.
+Description: From customer-facing websites and e-commerce to custom software, SaaS and internal systems, we turn your business requirements into clear, usable digital products.
+Primary CTA: Start a project
+Secondary CTA: Explore our services
+Supporting note: Thoughtful design. Dependable engineering.
+Scroll cue: Explore our capabilities
+Visual accessible label: Illustrative previews of a web application, mobile interface and digital storefront.
+Keep the layered interface illustration. It is a conceptual visual, not a live analytics dashboard or screenshots of specific clients. Remove decorative mock labels only if they do not add visual meaning; never put pretend business statistics into accessible content.
+
+ServicesSection.tsx
+Eyebrow: WHAT WE DO
+Heading: Digital solutions for real business needs.
+Description: Whether you are launching a product, improving an existing website or connecting business operations, we bring design and full-stack development together to build the right solution.
+Cards: use the eight service titles and summaries from Section 02. Link each to its existing detail route.
+Link: Explore all services (to /services; add only if no equivalent already exists).
+
+FeaturedProjectsSection.tsx
+Eyebrow: SELECTED WORK
+Heading: Real projects. Practical solutions.
+Description: Explore independent products, professional development work and our own studio projects across commerce, SaaS, business systems and digital experiences.
+CTA: View all projects
+Empty state: No featured projects are available right now.
+Keep up to six published + featured projects sorted by displayOrder. Responsive 3/2/1 grid; project thumbnails same aspect ratio; titles and descriptions readable. Preserve origin labels and published filtering.
+
+TechnologyStackSection.tsx
+Eyebrow: TECHNOLOGY STACK
+Heading: The right tools for every layer.
+Description: We work across modern frontend development, Laravel backend engineering, relational databases and API integrations. The stack is selected to suit the product, its users and its long-term maintenance.
+Keep existing 12 technology icons/names and local assets.
+
+ProcessSection.tsx
+Eyebrow: HOW WE WORK
+Heading: From first idea to a working product.
+Description: A clear process keeps the scope, design decisions, development and delivery aligned. We define the work before building and review progress as the product takes shape.
+Four stages: use Section 03, not duplicate arrays.
+
+ContactSection.tsx (homepage)
+Eyebrow: LET'S BUILD
+Heading: Have a digital project in mind?
+Description: A new website, an application, or a better way to run your business — start with what you need, and we can work out the right technical direction.
+CTA: Discuss your project
+Link to /contact. Do not imply an active form before it is connected.
+
+SiteFooter.tsx (text only; keep logo, navigation and existing structure)
+Description: Digital engineering for websites, software and connected business systems.
+Footer columns: Explore / Digital studio
+Replace the unconnected domain label with: Native Solutions
+Studio descriptor: Independent digital engineering studio
+Copyright: © [current year] Native Solutions (retain dynamic year)
+Tagline: Thoughtful design. Dependable engineering.
+Keep existing links and back-to-top functionality.
+
+SiteNavigation.tsx (keep layout, markup, logo and routing)
+Services | Our work | About | Our process | Contact
+CTA: Start a project
+Improve font size and target sizing only if required by the checks in Section 08.
+
+============================================================
+02 / SERVICES — LIST, DETAIL TEMPLATE & ALL EIGHT RECORDS
+============================================================
+ServicesPage.tsx
+Eyebrow: SERVICES / DIGITAL ENGINEERING
+Title: The right solution. Built around your business.
+Description: From a public website to the software behind your operations, we help shape, design and develop digital products around the people who use them.
+Catalog intro: Explore our capabilities. Services can be combined into a single project when the requirements call for it.
+Card link: Explore service
+Process eyebrow: HOW WE DELIVER
+Process heading: Clear decisions. Steady progress.
+Process description: We agree on the scope, choose an appropriate technical direction, and review working features as they are developed.
+CTA eyebrow: YOUR NEXT PROJECT
+CTA heading: Let's turn your requirements into a plan.
+CTA button: Discuss your project
+
+ServiceDetailPage.tsx (all eight service routes)
+Hero title: use service.title
+Hero description: use service.description
+Intro label: PROJECT SCOPE
+Intro heading: What we can build.
+Intro paragraph: use service.summary
+Panel labels: Typical deliverables / What this helps you achieve
+Technology section label: TECHNICAL CAPABILITIES
+Technology heading: Tools suited to your project.
+CTA label: NEXT STEP
+CTA heading: Let's discuss your requirements.
+CTA button: Start a project
+Back link: All services
+Deliverables are a typical scope, not an automatic promise of inclusions. Keep existing technologies unless a noted addition is grounded in the existing project portfolio and supported by TechnologyIcon fallback.
+
+src/data/services.ts — replace the summary, description, deliverables and benefits below by exact slug. Technology suggestions use the existing icon catalog where possible.
+
+[custom-software-development] Custom Software Development
+Summary: Software built around your business workflows, people and requirements.
+Description: When existing software does not fit the way your business works, a custom application can bring your processes, information and users into a more useful system. We define the requirements, design the workflows and build maintainable software that can evolve with your needs.
+Deliverables:
+- Requirements and workflow mapping
+- Application structure and database design
+- Role-based interfaces and business logic
+- Frontend and backend development
+- Testing, deployment and technical handover
+Benefits:
+- Fit the software to your actual operating needs
+- Bring disconnected tasks into a clearer workflow
+- Reduce repeated data entry where practical
+- Make future changes easier to plan
+Technologies: Laravel; PHP; React; TypeScript; MySQL; REST API
+
+[web-application-development] Web Application Development
+Summary: Responsive websites, portals and applications with a clear user experience and connected backend.
+Description: We develop browser-based experiences ranging from business websites to interactive web applications. Clear navigation, reusable React components, responsive interfaces and API integration help turn a product idea into something people can use across devices.
+Deliverables:
+- Page structure, user flows and responsive layouts
+- Reusable frontend components and application states
+- Backend/API connection where required
+- Form, navigation and accessibility checks
+- Deployment and handover
+Benefits:
+- Reach users through the web without a platform-specific install
+- Make key interactions easier to understand
+- Keep interface patterns consistent across pages
+- Support incremental releases and improvements
+Technologies: React; JavaScript; TypeScript; Tailwind CSS; Laravel; REST API
+
+[ecommerce-solutions] E-commerce Solutions
+Summary: Digital storefronts, product catalogues and commerce systems designed around buying and managing products.
+Description: We build commerce solutions for product discovery, product details and store operations. Depending on the agreed scope, we can connect payments, shipping and administrative workflows so the customer experience and business processes work together.
+Deliverables:
+- Storefront and product catalogue experiences
+- Product and category management interfaces
+- Cart and checkout flows where required
+- Payment and shipping integrations where supported
+- Order administration and deployment guidance
+Benefits:
+- Make products easier to discover and compare
+- Provide a clear purchase journey on mobile and desktop
+- Connect store activity to day-to-day operations
+- Adapt the experience to the business model
+Technologies: Laravel; React; MySQL; REST API; Razorpay; WordPress
+
+[saas-development] SaaS Development
+Summary: Build subscription-based web products with focused workflows, user accounts and administrative tools.
+Description: We help shape a SaaS idea into a practical web product, from a focused first release to additional workflows. Product roles, tenant or account boundaries, billing requirements and the underlying API are planned together according to the business model.
+Deliverables:
+- Product scope and first-release roadmap
+- Account, workspace and role-based experiences
+- Core product workflows and admin tools
+- Subscription and payment integration where required
+- Backend, frontend and release testing
+Benefits:
+- Validate a focused product without unnecessary complexity
+- Organize functionality around user roles
+- Prepare a maintainable foundation for future features
+- Keep product growth grounded in user needs
+Technologies: React; Laravel; MySQL; REST API; Razorpay
+
+[business-management-systems] Business Management Systems
+Summary: Internal software for managing records, teams, documents and day-to-day operations.
+Description: We develop operational tools for businesses and institutions, including administration panels, dashboards and document-oriented workflows. The system is shaped around the information teams need, the actions they perform and the permissions appropriate to their roles.
+Deliverables:
+- Workflow, data and user-role mapping
+- Administrative panels and operational dashboards
+- Data entry, search and record management
+- Quotation, order or reporting workflows as required
+- Integration and handover guidance
+Benefits:
+- Make daily operations easier to follow
+- Keep important records in a more consistent structure
+- Give users a workflow suited to their responsibilities
+- Reduce avoidable manual handoffs
+Technologies: Laravel; PHP; React; MySQL; REST API
+
+[api-backend-development] API & Backend Development
+Summary: Laravel REST APIs, relational databases and backend integrations built around your application.
+Description: We build the application layer behind modern websites and web products. From database design and authentication to validated API requests and third-party integrations, we aim for explicit interfaces and business logic that are easier to maintain.
+Deliverables:
+- API contracts and data modelling
+- Laravel backend services and REST endpoints
+- Authentication, authorization and validation as scoped
+- Third-party integrations and error handling
+- API documentation and testing
+Benefits:
+- Connect frontend applications to consistent data
+- Keep business logic separate from interface concerns
+- Make integrations easier to understand and extend
+- Prepare for future application requirements
+Technologies: Laravel; PHP; MySQL; REST API; JavaScript
+
+[ui-ux-design] UI/UX Design
+Summary: Clear interface design, practical user flows and responsive digital experiences.
+Description: We design interfaces around what people need to see, understand and do. From information architecture and wireframes to a consistent visual system, our approach connects the design to an implementable product instead of treating it as decoration.
+Deliverables:
+- Information architecture and user-flow mapping
+- Wireframes and screen layouts
+- Visual direction and reusable interface patterns
+- Responsive design and interaction guidance
+- Developer-ready design handover
+Benefits:
+- Clarify key actions and reduce unnecessary complexity
+- Keep navigation and component behavior consistent
+- Address usability questions before costly implementation
+- Establish a visual identity that supports the product
+Technologies: retain existing design capability tags (Responsive layouts; Design systems; Accessible interface patterns; Interactive prototyping).
+
+[automation-integration] Automation & Integration
+Summary: Connect business systems and automate selected repetitive workflows through APIs and webhooks.
+Description: We identify where tools can exchange information or where a repeatable task can be simplified. Integrations are scoped around the available APIs, data permissions, validation and the people responsible for handling exceptions.
+Deliverables:
+- Workflow and integration mapping
+- API and webhook connections where available
+- Data mapping, transformation and validation
+- Error and exception handling
+- Integration documentation and handover
+Benefits:
+- Reduce avoidable re-entry across tools
+- Create more consistent information handoffs
+- Make failures and exceptions visible
+- Preserve human review where it matters
+Technologies: REST API; Laravel; JavaScript; webhook patterns; system integration (retain fallback for non-catalog labels).
+
+============================================================
+03 / SHARED METHODOLOGY
+============================================================
+src/data/methodology.ts — keep numbers and stage names.
+01 Discover: Understand your business goals, users, current workflows and constraints. Agree on a focused scope and what a useful first release should include.
+02 Design: Map the key user journeys, shape the interface and establish the technical structure before committing to the build.
+03 Develop: Build the agreed features in manageable iterations, connect the frontend and backend, and check functionality against requirements.
+04 Deliver: Review the product, address release issues, deploy within the agreed scope and hand over the information needed for ongoing use.
+
+============================================================
+04 / WORK LIST & CASE-STUDY TEMPLATE
+============================================================
+WorkPage.tsx
+Eyebrow: OUR WORK / PORTFOLIO
+Title: Digital products in practice.
+Description: Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' own studio projects. Each entry identifies its original context and contribution.
+Filter label: Filter projects by category
+All work tab: All work
+Keep current categories, counts, filtering, empty state, publication rules and navigation.
+After-grid note: Portfolio entries show the scope and project materials available for public viewing. Private and archived work is identified accordingly.
+CTA heading (if already present): Have a similar project in mind?
+CTA button: Discuss a project
+
+CaseStudyPage.tsx — replace generic headings; use actual project data to avoid repetition.
+Hero eyebrow: Our work / [category]
+Hero title: [project.title]
+Hero description: [shortDescription]
+Back link: All projects
+Overview label: PROJECT OVERVIEW
+Overview heading: About [project.title]
+Attribution: retain exact project attribution (see Section 05).
+Facts: Project type / Category / Access / Live site (conditional)
+Narrative labels and headings:
+- DESIGN CONSIDERATION / The problem space. (Do not word this as a verified client complaint.)
+- PROJECT SCOPE / What the project covers.
+- PRODUCT GOALS / [businessObjectives list]
+Features label: CORE FUNCTIONALITY
+Features heading: What's included.
+Experience label: USER EXPERIENCE
+Experience heading: How the work is organized.
+Approach label: DEVELOPMENT APPROACH
+Approach heading: Technical foundations.
+Gallery label: PROJECT SCREENS
+Gallery heading: Inside the project.
+Technology label: TECHNOLOGY STACK
+Outcomes label/heading (only if future verified data is given): PROJECT OUTCOMES / Documented results.
+Video label: Project demonstration (only if real media provided).
+Links: Visit live project / View repository (conditional; preserve offline/private checks).
+Related section label: CONTINUE EXPLORING
+Related heading: Related projects
+Next link: Next project — [title]
+CTA label: YOUR NEXT PROJECT
+CTA heading: Let's build something that fits your business.
+CTA button: Discuss your project
+Remove redundant decorative card numbering/oversized repeated headings where not required. Hide absent media/features/outcomes sections entirely with no blank rows. Keep actual screenshots, lazy loading, original alt text and attribution. Public copy is not an internal dossier. Use the existing feature grid only for real feature lists. Render one-item lists compactly; do not create oversized panels for minimal records.
+
+============================================================
+05 / PROJECT RECORD CONTENT — ALL 22 PROJECTS
+============================================================
+Use the exact slug to locate each existing project. Short, Overview, Goals, Consideration, Scope, Features, UX and Engineering map to the existing fields described in the Implementation Contract. All Goals are product design goals/scope, not verified client objectives. All Considerations are inherent product design considerations, not historical client complaints. No numerical outcomes are claimed. For shorter projects, do not inflate the case study with duplicate paragraphs. Professional and personal attribution must remain visible, not just on hover.
+
+[liwaas] Liwaas
+Short: A fashion e-commerce platform connecting a storefront, online payments, shipping and site administration.
+Overview: Liwaas is an independent fashion commerce project that combines the customer-facing store with payment and shipping integrations and an administration panel for site configuration. The project demonstrates how the storefront and its supporting operations can be brought into one digital product.
+Goals:
+- Connect the fashion storefront to purchase and fulfilment processes.
+- Keep site configuration within a dedicated administrative interface.
+Consideration: A fashion storefront needs to balance visual product presentation with a clear path to purchase, while payments, shipping and administrative controls must fit together behind the scenes.
+Scope: The project includes Razorpay payment integration, shipping integration and an admin panel for site configuration.
+Features:
+- Fashion e-commerce storefront
+- Razorpay payment integration
+- Shipping integration
+- Site configuration administration panel
+UX: The public store is oriented around product discovery and purchasing, while the administration area serves a different operational purpose.
+Engineering: The recorded stack combines Laravel, React, MySQL and Razorpay for the commerce application and its payment integration.
+
+[haneri] Haneri
+Short: A Laravel e-commerce store with backend setup and selected frontend development contributions.
+Overview: Haneri is professional portfolio work on a Laravel-based e-commerce store. Shaqlin Mondal's contribution covered backend setup and part of the frontend. The project is presented within that contribution boundary, rather than as a claim to the entire store.
+Goals:
+- Establish the backend foundation for the e-commerce store.
+- Contribute to the storefront interface within the assigned scope.
+Consideration: A commerce application relies on the connection between storefront interactions and the backend that supports them.
+Scope: The recorded contribution involved Laravel backend setup and selected frontend implementation.
+Features:
+- Laravel e-commerce foundation
+- Backend setup
+- Partial frontend development
+Engineering: Laravel and MySQL form the recorded technical stack for the project.
+
+[stockout] Stockout
+Short: A multi-vendor marketplace using Laravel, REST APIs and Razorpay.
+Overview: Stockout is a professional marketplace project in the portfolio. Its multi-vendor model brings commerce into a shared digital platform, with Laravel, REST APIs and Razorpay identified in the project stack.
+Goals:
+- Support a marketplace rather than a single-store model.
+- Use API-connected functionality and payment integration within the marketplace scope.
+Consideration: Multi-vendor commerce introduces distinct buyer and seller needs. Clear separation of marketplace functionality is important to the product experience.
+Scope: The documented project is a multi-vendor marketplace with REST API and Razorpay integration.
+Features:
+- Multi-vendor marketplace
+- REST API integration
+- Razorpay payment integration
+Engineering: The documented stack includes Laravel, REST API and Razorpay. Specific seller administration, order-state and settlement rules are not represented here.
+
+[anhussanally] Anhussanally
+Short: A business product catalogue website presenting its product range online.
+Overview: Anhussanally is professional portfolio work centered on a digital product catalogue. The website provides a public-facing place for the business to present its product range, with retained project screens illustrating the catalogue experience.
+Goals:
+- Make the business's product range available to explore online.
+- Organize product presentation around a catalogue-led experience.
+Features:
+- Product catalogue website
+- Public product presentation
+Engineering: PHP is the recorded technology for the project.
+
+[johar-traders] Johar Traders
+Short: An archived digital product catalogue for Johar Traders.
+Overview: Johar Traders is a professional catalogue website from the earlier portfolio. Its focus is on presenting the business's products through a dedicated online catalogue. The retained screenshots document the project; the live website is currently unavailable.
+Goals:
+- Present the product range in a dedicated digital space.
+Features:
+- Business product catalogue
+- Public-facing product presentation
+Engineering: The project portfolio records PHP as the underlying technology.
+
+[sakberally] Sakberally
+Short: An archived business catalogue website focused on product presentation.
+Overview: Sakberally is professional portfolio work for a business product catalogue. The retained project material shows its online catalogue presence. As the live site is currently unavailable, the portfolio presents the archived project rather than a live demonstration.
+Goals:
+- Create a public-facing digital catalogue for the business.
+Features:
+- Product catalogue presentation
+Engineering: PHP is the listed technology.
+
+[frosty-business] Frosty Business
+Short: A product catalogue website for Frosty Business.
+Overview: Frosty Business is professional portfolio work centered on the presentation of a business's products through its website. The project illustrates catalogue-oriented web development rather than a claim to a complete online retail system.
+Goals:
+- Present products in an online catalogue.
+Features:
+- Public product catalogue
+Engineering: PHP is the recorded technology.
+
+[saifee-school] Saifee School
+Short: A school portal bringing student records, academic documents, administration and public admissions into one system.
+Overview: Saifee School is professional development work on an institution portal. Its documented scope covers an administration panel, student profiles, report cards, admit cards, payment setup and the public admission process. It illustrates a combination of institutional operations and public-facing services.
+Goals:
+- Support school administration and student record management.
+- Provide workflows for report cards and admit cards.
+- Connect the public admission process and payment setup to the portal's scope.
+Consideration: School software has to distinguish public-facing admissions from internal record management and academic document tasks. The interface should serve these different needs without mixing unrelated workflows.
+Scope: The portal brings student profiles, academic documents, administration, payment setup and the admission process together within an institution-focused application.
+Features:
+- School administration panel
+- Student profiles
+- Report cards and admit cards
+- Payment setup
+- Public admission process
+UX: The public admission path and internal school workflows serve different audiences, with distinct responsibilities around records and documents.
+Engineering: The project uses Laravel and MySQL to support its web application and structured information. No student data, payment details or restricted records should appear in public portfolio media.
+
+[raj-interiors] Raj Interiors
+Short: An archived company website for presenting services and contact information.
+Overview: Raj Interiors is professional work on a company website centered on introducing the business, presenting its services and providing a contact path for prospective customers. The portfolio preserves the project as an archived example of a service-led business website.
+Goals:
+- Help visitors understand the company's services.
+- Provide a clear route from service information to contact.
+Features:
+- Company website
+- Service presentation
+- Contact flow
+Engineering: Tailwind CSS and PHP are the recorded technologies.
+
+[safe-technical-india] Safe Technical India
+Short: A WordPress company website connecting service information with a contact path.
+Overview: Safe Technical India is professional work on a WordPress company website. The recorded scope is focused on presenting the business and its services, with contact functionality providing a route for prospective customers.
+Goals:
+- Present the company's service offering online.
+- Make contact information accessible within the website.
+Features:
+- Company website
+- Services presentation
+- Contact flow
+Engineering: WordPress is the recorded platform.
+
+[safe-technical] Safe Technical
+Short: An archived WordPress business website with services and contact flows.
+Overview: Safe Technical is professional portfolio work on a company website built with WordPress. The documented scope covers service presentation and contact flows. Its retained screenshots provide a view of the project while the live website is unavailable.
+Goals:
+- Establish a digital place for company and service information.
+- Support a straightforward route to contact.
+Features:
+- Business website
+- Services presentation
+- Contact flow
+Engineering: WordPress is the recorded platform.
+
+[fluidtech] Fluidtech
+Short: A WordPress company website with service information and a contact journey.
+Overview: Fluidtech is a professional company-website project. It brings the business's public service presentation and contact flows into a WordPress-led website.
+Goals:
+- Communicate the business's service offering.
+- Connect browsing with an accessible contact path.
+Features:
+- Company website
+- Service information
+- Contact flow
+Engineering: The recorded platform is WordPress.
+
+[alamdar-international] Alamdar International
+Short: A business product catalogue website for Alamdar International.
+Overview: Alamdar International is professional portfolio work on a product catalogue website. Its recorded scope focuses on the public presentation of the company's product range.
+Goals:
+- Give visitors a dedicated place to explore the business catalogue.
+Features:
+- Product catalogue website
+- Public product presentation
+Engineering: PHP is the technology listed in the portfolio.
+
+[supersteel] Supersteel
+Short: A digital catalogue website for a power tools brand.
+Overview: Supersteel is a professional project focused on product presentation for a power tools brand. Its online catalogue provides a place to showcase the range, with available project materials documenting the website.
+Goals:
+- Present the brand's power tools in an online catalogue.
+Features:
+- Power tools product catalogue
+- Brand-oriented product presentation
+Engineering: PHP is the recorded technology.
+
+[taraktube] Taraktube
+Short: A public company website for Taraktube.
+Overview: Taraktube is professional portfolio work on a company website. The project represents the business's digital presence and is presented through the available portfolio material.
+Goals:
+- Provide a dedicated public website for the company.
+Features:
+- Company website
+Engineering: PHP is the technology recorded for the project.
+
+[topgrip] Topgrip
+Short: A company website presenting service information and contact pages.
+Overview: Topgrip is professional portfolio work on a public business website. The documented scope includes service and contact pages, bringing the company's offering and an enquiry path into its online presence.
+Goals:
+- Present the company's services to prospective customers.
+- Provide a clear path to its contact information.
+Features:
+- Company website
+- Service pages
+- Contact pages
+Engineering: PHP is the recorded technology.
+
+[tbl-industrial] TBL Industrial
+Short: A business website with service and contact pages for TBL Industrial.
+Overview: TBL Industrial is a professional website project centered on communicating the business's service offering. The documented pages connect service information with contact details, providing a public-facing digital presence.
+Goals:
+- Communicate the company's service offering.
+- Make the contact route easy to locate.
+Features:
+- Company website
+- Service pages
+- Contact pages
+Engineering: PHP is the technology recorded for the project.
+
+[smart-quote-saas] Smart Quote
+Short: A subscription-based quotation platform with admin and seller workspaces.
+Overview: Smart Quote is an independent SaaS product for quotation management. It separates platform administration from seller workspaces. Each seller manages their own products, customers and quotations, while subscription access and Razorpay integration form part of the business model.
+Goals:
+- Bring quotation-related records and workflows into a single product.
+- Organize administration and seller workflows into distinct workspaces.
+- Support subscription-based product access.
+Consideration: A quotation SaaS must distinguish platform-level administration from a seller's everyday work. Products, customers, quotations and subscription access need a coherent structure without exposing unrelated workspace data.
+Scope: Smart Quote combines admin and seller panels, seller-specific products and customers, quotation management, subscription-based access and Razorpay integration.
+Features:
+- Admin and seller panels
+- Seller-managed product records
+- Seller-managed customer records
+- Quotation management
+- Subscription-based access
+- Razorpay integration
+UX: Sellers work with their own product, customer and quotation records, while administration is handled separately. The product gives each role a distinct area of responsibility.
+Engineering: The stack includes React, Laravel, MySQL and Razorpay, connecting a web application, backend services and payment integration.
+
+[bhuribhoj] BhuriBhoj
+Short: A mess-management SaaS with role-specific panels and subscriptions for each mess.
+Overview: BhuriBhoj is an independent SaaS product for mess management. The application is organized around admin, president, manager and member panels, with subscription access structured for each mess.
+Goals:
+- Organize mess management around the people involved in its operation.
+- Provide distinct panels for administrative and member-facing responsibilities.
+- Support subscriptions on a per-mess basis.
+Consideration: A shared mess-management application involves several user roles with different responsibilities. The interface structure needs to make those responsibilities understandable.
+Scope: BhuriBhoj organizes the product around admin, president, manager and member panels, with a subscription for each mess.
+Features:
+- Admin panel
+- President and manager panels
+- Member panel
+- Per-mess subscription
+UX: The role-specific panel structure provides different entry points into the product, reflecting the distinct responsibilities of those who operate and use a mess.
+Engineering: The project stack includes React, Laravel, MySQL and Razorpay.
+
+[business-admin-panels] Business admin panels
+Short: Private business administration tools for quotations, sales orders and sales invoices.
+Overview: This professional portfolio entry covers administration panels developed for business-document workflows at Dotcom Solutions. The recorded scope includes generating quotations, sales orders and sales invoices. The work is private; no customer records, confidential screenshots or internal business rules are published.
+Goals:
+- Support the preparation of common sales documents.
+- Organize related document-generation tasks in administration interfaces.
+Consideration: Quotations, orders and invoices are different business documents, but each needs a clear data-entry and generation workflow.
+Scope: The recorded professional contribution includes administration panels for quotation generation, sales order generation and sales invoice generation.
+Features:
+- Quotation generation
+- Sales order generation
+- Sales invoice generation
+Engineering: The documented stack is React, Laravel and MySQL. Access to internal implementation details is restricted.
+Attribution: Professional work at Dotcom Solutions; not a Native Solutions client engagement. (Preserve.)
+
+[northline] Northline
+Short: A private independent task-management application built with a JavaScript full-stack architecture.
+Overview: Northline is an independent task-management project by Shaqlin Mondal. The project is focused on organizing tasks within a web application and is documented through the available portfolio screenshots. The project is private and does not provide a public demo.
+Goals:
+- Provide a dedicated digital space for task management.
+Features:
+- Task-management application
+Engineering: The recorded architecture uses React, Node.js, Express and MongoDB.
+
+[native-solutions-website] Native Solutions Website
+Short: Native Solutions' own responsive website, bringing services, portfolio work and project enquiries together.
+Overview: This is the studio's own digital presence. It presents the capabilities of Native Solutions through service pages, a project portfolio and a consistent visual experience. The website is built around reusable content and components so its services and case studies can be maintained as the studio grows.
+Goals:
+- Make the studio's capabilities easy to understand.
+- Showcase portfolio work with clear attribution and configurable publication.
+- Create a foundation for a future connected project enquiry system.
+Consideration: A studio website has to demonstrate visual craft without sacrificing clarity, accessibility or usability. It also needs to keep genuine prior work distinct from agency client engagements.
+Scope: The website combines routed service pages, a filterable portfolio, reusable case-study pages, responsive interface compositions and cinematic motion. The enquiry form is prepared for future backend integration, but it does not send submissions yet.
+Features:
+- Responsive website and service detail pages
+- Centralized content and publish-controlled portfolio
+- Reusable project case-study pages
+- Technology stack icons
+- Navigation and reduced-motion support
+- Frontend-ready project enquiry form
+UX: The design combines an Arctic White and Titanium palette with Electric Blue accents, responsive layouts and restrained cinematic motion. The navigation and project filters help visitors explore the work and services.
+Engineering: React, TypeScript and Vite power the application, with Tailwind CSS, GSAP and Lenis contributing to the interface and motion. Shared typed content supports future manual updates.
+Attribution: Native Solutions studio-owned digital experience. (Preserve.)
+Live URL correction: https://native-solutions-react.vercel.app/ (current verified deployment; do not use the proposed custom domain until it is connected).
+
+============================================================
+06 / ABOUT
+============================================================
+AboutPage.tsx
+Hero eyebrow: ABOUT NATIVE SOLUTIONS
+Hero title: Design with purpose. Engineering with clarity.
+Hero description: Native Solutions is an independent digital engineering studio focused on websites, custom software and the business systems that connect them.
+Who we are heading: A practical approach to digital products.
+Who we are paragraph: Native Solutions brings together interface design, full-stack development and practical product thinking. Led by developer Shaqlin Mondal, our approach draws on independent products and professional work across e-commerce, SaaS, institutional portals, custom administration systems and business websites. We focus on building software that makes sense for the people who use and maintain it.
+Mission title: Make technology useful.
+Mission paragraph: Help businesses translate their needs into clear digital experiences and maintainable software, with the right scope for the work.
+Vision title: Build for what comes next.
+Vision paragraph: Create a digital practice where thoughtful design and sound engineering make it easier for businesses to improve, adapt and grow.
+Philosophy heading: Understand the need before building the solution.
+Philosophy paragraph 1: Good design starts with understanding what the user needs to accomplish. Good engineering starts with defining how the system will support it. We bring those decisions together before implementation.
+Philosophy paragraph 2: We favour clear information, responsive interfaces, reusable code and sensible performance. The amount of motion and complexity should serve the product rather than compete with it.
+Values heading: What guides our work.
+Value 01 title: Clarity first
+Value 01 description: Define requirements, priorities and technical choices in terms everyone can understand.
+Value 02 title: Craft with purpose
+Value 02 description: Design and build each part of the product to make it easier to use, understand or maintain.
+Value 03 title: Transparent collaboration
+Value 03 description: Keep decisions, scope and progress visible so the project stays aligned with its goals.
+Methodology heading: From idea to delivery.
+Use the four stages from Section 03.
+Why Native Solutions heading: Design and development, connected.
+Why card 01 title: Full-stack thinking
+Why card 01 description: Connect the customer experience to application logic, data and integrations rather than treating them as separate problems.
+Why card 02 title: Practical technical decisions
+Why card 02 description: Choose technology, architecture and interface patterns according to the product's actual requirements.
+Why card 03 title: A clear delivery process
+Why card 03 description: Agree on scope, review progress and document the decisions needed to maintain the work.
+Expertise heading: Frontend, backend and beyond.
+Expertise paragraph: Our technical focus includes Laravel REST APIs, React interfaces, relational databases, responsive websites and integrations. The portfolio includes examples of commerce, SaaS and business systems using these technologies.
+Expertise tags: Laravel | React | PHP | TypeScript | MySQL | REST API | Responsive design
+Use existing TechnologyIcon with local assets when appropriate; don't install new icon libraries for these tags.
+CTA eyebrow: WORK WITH NATIVE SOLUTIONS
+CTA heading: Ready to discuss your idea?
+CTA button: Start a project
+
+============================================================
+07 / CONTACT & NOT FOUND
+============================================================
+ContactPage.tsx
+Hero eyebrow: CONTACT / PROJECT ENQUIRY
+Hero title: Let's talk about your project.
+Hero description: Tell us what you want to build, what problem it should solve and who will use it. A short outline is enough to define the next step.
+Form panel label: PROJECT BRIEF
+Form heading: Tell us what you need.
+Form description (when connected): Share a few essentials about your project so we can understand the scope and discuss the next steps.
+Form description (current, unconnected): Project enquiries will open once our submission system is connected. You can review the information we will ask for below.
+Aside label: BEFORE YOU BEGIN
+Aside heading: A few useful details.
+Aside paragraph: You do not need a complete technical specification. An outline of the idea, the intended users and any constraints gives the project a useful starting point.
+Checklist:
+- What you are trying to build or improve
+- Who will use the product
+- Your expected budget and timeline
+Aside next-step title: Prepare your brief
+Aside next-step description: Note your goals, essential features and any existing website or system you need to connect.
+
+ProjectEnquiryForm.tsx
+Unconnected notice (visible before inputs): Online project enquiries are not open yet. This form is a preview and cannot send your details.
+Disabled button (unconnected): Enquiries opening soon
+Connected-only button: Send project enquiry
+Labels:
+Full name / Email address / Company or organisation (optional) / Phone number (optional)
+Services required / Select all that apply.
+Estimated project budget (USD) / Expected timeline / Tell us about your project
+Company field should not be required: independent founders and individuals may not yet have a company.
+Budget options: Under $1,000 | $1,000–$2,999 | $3,000–$4,999 | $5,000–$14,999 | $15,000+ | Not sure yet
+Budget helper: An estimate helps us understand the scope; it is not a quotation.
+Timeline: As soon as practical | Within 1–3 months | Within 3–6 months | More than 6 months | Still being defined
+Description placeholder: What do you want to build? Who will use it, and what should it help them achieve?
+Required note: Fields marked * are required.
+Connected-only sending status: Sending your project enquiry…
+Connected-only actual success status: Your project enquiry has been sent.
+Error status: We couldn't send your enquiry. Please try again later.
+Unconnected defensive submission status: No request was sent. Online enquiries are not available yet.
+Do not accidentally remove validation and accessible labels, or simulate a submission. All personal-data fields should be disabled/unavailable while no actual submission handler exists.
+
+NotFoundPage.tsx
+Eyebrow: 404 / PAGE NOT FOUND
+Title: This page isn't here.
+Description: The address may have changed, or the project or page may no longer be available.
+Primary button: Return home
+Optional secondary link: Explore our work (to /work)
+Keep the shared branded layout and current app's invalid-route handling. Do not reveal unpublished project titles or data in the UI.
+
+============================================================
+08 / FINAL POLISH & DEPLOYMENT FIX (IMPLEMENTATION, NOT COPY)
+============================================================
+Source audit: The reviewed root has no vercel.json. The existing App.tsx implements its own route matching and already renders NotFoundPage for unknown routes and unpublished/invalid project slugs. On Vercel, a direct request or hard reload of a client-side route needs an SPA fallback. Create root-level vercel.json if absent, or merge without destroying existing configuration:
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+Vercel official reference: https://vercel.com/docs/frameworks/frontend/vite
+Keep Vite output and existing routing. Do not add React Router or server redirects. Verify deployed direct-load/reload of /services, /services/saas-development, /work, /work/smart-quote-saas, /about, /contact and an unknown slug after deployment. Confirm static assets still load. Unknown routes should render the branded NotFoundPage rather than Vercel's generic error. A static SPA fallback may return HTTP 200 for unknown URLs (soft 404); true HTTP 404 status needs server-side or pre-render routing and is outside this polish phase. Do not advertise the rewrite as a true server HTTP 404.
+
+VISUAL FINISH
+- Keep the live design and accepted mobile hero fix: visuals below the text on smaller screens, never behind copy. Check mobile 390px, a narrow 320px width, tablet 768px, and desktop 1280/1440px. At medium widths reduce visual scale and decoration if it crowds the text. Avoid forced min-height/absolute positioning that creates blank gaps or overlap.
+- Typography: readable body at roughly 16–18px on desktop and 15–16px on mobile with comfortable line-height; 15–16px desktop nav; secondary labels should remain legible. Headings adapt with clamp, not fixed desktop sizes. Preserve strong hierarchy and avoid huge duplicate headings, broken words, widows where reasonably possible, and excessive tracking for body copy.
+- Spacing: keep consistent page gutters and section rhythm. Reduce large empty bands before grids, case-study panels and short-content sections; allow content-based height. Aim for purposeful whitespace, not cramped pages. Check section boundaries and card line breaks.
+- Cards/listings: preserve six featured items, 3/2/1 columns, uniform thumbnail aspect ratio and aligned text/card bottoms. Use minmax(0,1fr), grid/flex stretching and sensible wrapping. Avoid a giant isolated one-item card; compact related and feature grids. Align filters, use wrap on narrow widths, preserve keyboard use, and avoid horizontal overflow. Thumbnail and full cover are independent; respect each record's configured crop/contain and positioning.
+- Case-study covers keep consistent 16:9 framing; no cropping off important details where contain is appropriate. Keep galleries responsive, hide absent galleries/video/outcomes, never substitute another project's screenshot. Do not inflate the limited historical project descriptions with fake content. Consider compact summary/tech labels for projects with only one or two features instead of oversized empty rows.
+- Keep visual effects soft and performant, with existing motion library and reduced-motion support. Avoid new heavy WebGL or video effects. All content must remain visible if animation fails; avoid hiding content until endless scroll events. No layout jump on route changes, no repeated BrandIntro on internal navigation.
+- Accessibility: visible keyboard focus, semantic headings (one H1 per page), meaningful alt text, adequate contrast, tap targets, keyboard-operable menu/filters, accessible form states. Scroll restoration and correct active navigation remain functional.
+- Reuse existing components, content types and helpers. Fix only concrete duplication or folder organization issues; no big refactor. Update document titles where content materially changes; no final SEO launch.
+- Optional media/project editing: keep all fields documented in projects.ts. A draft or unpublished project must be omitted from featured, listing, filters, related, next project and direct route lookup. isPublished is a presentation filter, NOT authorization: sensitive information must not be included in the public frontend bundle or /public assets, regardless of flag.
+- Preserve project counts dynamically. Do not automatically change isPublished/featured choices; owner manages those in projects.ts. Do not reorder projects except through existing displayOrder.
+
+VERIFICATION (BOUNDED, NO REPEATED LOOPS)
+1. Read relevant files once and apply the copy and targeted fixes. Do not redesign approved components.
+2. Run npm run build, npm run lint, and git diff --check once. If a real issue is found, fix it and rerun only the affected checks once; report unresolved blockers instead of repeating indefinitely.
+3. Do one representative desktop + tablet + mobile review of Home, Services, one service detail, Work, long case study (Smart Quote or Saifee School), thin archived case study, About, Contact and 404. Use existing local browser/testing capabilities; if unavailable, state that limitation. Check all 22 slugs and eight service slugs programmatically, no need to repeatedly render each individually.
+4. Check published filtering and media paths. Confirm no fake form submission, no empty media placeholders, no public internal drafting notes or fabricated claims. Check deep links locally; Vercel hard reload must be verified on deployed build after owner pushes. Do not claim deployed verification before deployment.
+5. Finish with one concise report: changed files, build/lint/check results, any remaining backend, content, deployment or genuine visual issues. No extra updates or commit/push until owner requests.
+
+OWNER NOTES (NOT PUBLIC COPY)
+- This copy is based on the portfolio data in the reviewed commit. It intentionally avoids invented business outcomes, testimonials, unverified functionality or falsely treating earlier employer work as Native Solutions clients.
+- Future updates: edit projects.ts per slug for published status, featured/order, thumbnail/cover, gallery, videos, verified outcomes and project facts. Provide new screenshots/media only if cleared for public use.
+- Contact still needs actual business contact details or a real Laravel API. That is the largest functional launch blocker. Final SEO should follow real domain and contact readiness.
+- File may be kept in repository root as an implementation reference, not served in public/. Do not add it to the live site's UI or bundle.

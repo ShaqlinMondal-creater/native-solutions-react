@@ -880,9 +880,8 @@
 
 .case-study-cover {
   position: relative;
-  min-height: 300px;
-  max-height: 660px;
-  aspect-ratio: 1.72;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
   margin-bottom: clamp(38px, 5vw, 66px);
   overflow: hidden;
   border: 1px solid #d2d8e0;
@@ -896,19 +895,6 @@
 
 .case-study-cover .project-artwork-image {
   object-position: center top;
-}
-
-.case-study-cover-index {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 2;
-  padding: 8px 10px;
-  border: 1px solid rgba(255,255,255,.62);
-  background: rgba(255,255,255,.88);
-  color: #53606e;
-  font-size: 9px;
-  letter-spacing: 1px;
 }
 
 .case-study-overview {
@@ -938,37 +924,6 @@
   color: #77818d;
   font-size: 14px;
   line-height: 1.7;
-}
-
-.case-study-draft-note {
-  display: flex;
-  max-width: 670px;
-  align-items: flex-start;
-  gap: 11px;
-  margin-top: 22px;
-  padding: 14px 16px;
-  border: 1px solid #dfe5ed;
-  background: #f7f9fc;
-  color: #495665;
-}
-
-.case-study-draft-note > svg {
-  flex: 0 0 auto;
-  margin-top: 2px;
-  color: #5b6d8b;
-}
-
-.case-study-draft-note strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.case-study-draft-note p {
-  margin: 4px 0 0;
-  color: #606c79;
-  font-size: 13px;
-  line-height: 1.55;
 }
 
 .case-study-facts {
@@ -1118,11 +1073,21 @@
   list-style: none;
 }
 
+.case-feature-grid.is-compact {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  max-width: 860px;
+}
+
 .case-feature-grid li {
   min-height: 108px;
   padding: 18px 20px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+.case-feature-grid.is-compact li {
+  min-height: 0;
+  padding: 17px 19px;
 }
 
 .case-feature-grid li > span {
@@ -1138,6 +1103,10 @@
   letter-spacing: -0.35px;
 }
 
+.case-feature-grid.is-compact h3 {
+  margin-top: 0;
+}
+
 .case-study-approach {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1145,6 +1114,11 @@
   gap: clamp(28px, 5vw, 64px);
   padding-block: clamp(44px, 5.5vw, 74px);
   border-bottom: 1px solid var(--border);
+}
+
+.case-study-approach.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 880px;
 }
 
 .case-study-approach-panel > h2 {
@@ -1262,10 +1236,17 @@
 }
 
 .case-study-video {
+  margin-block: clamp(35px, 6vw, 75px);
+}
+
+.case-study-video-label {
+  margin: 0 0 15px;
+}
+
+.case-study-video-frame {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  margin-block: clamp(35px, 6vw, 75px);
   background: #131a24;
 }
 
@@ -1681,6 +1662,22 @@
   gap: 25px;
 }
 
+.form-unavailable-note {
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid #d6deea;
+  background: #f5f8fc;
+  color: #445267;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.form-field-helper {
+  color: #74808d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1748,6 +1745,14 @@
   box-shadow: 0 0 0 3px rgba(37, 75, 255, 0.08);
 }
 
+.form-field input:disabled,
+.form-field select:disabled,
+.form-field textarea:disabled {
+  background: #f0f2f5;
+  color: #78838f;
+  cursor: not-allowed;
+}
+
 .form-service-options {
   min-width: 0;
   margin: 0;
@@ -1800,6 +1805,11 @@
   color: #263b7a;
 }
 
+.form-checkbox-grid label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: .7;
+}
+
 .form-status {
   min-height: 0;
   color: #526170;
@@ -1837,7 +1847,7 @@
 }
 
 .form-submit-row .button:disabled {
-  cursor: progress;
+  cursor: not-allowed;
   opacity: .76;
 }
 
@@ -1954,7 +1964,21 @@
 .not-found-content > p:not(.eyebrow) {
   margin: 19px 0 25px;
   color: #616b77;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.not-found-work-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 18px;
+  color: #475669;
   font-size: 15px;
+  text-decoration: none;
+}
+
+.not-found-work-link:hover {
+  color: var(--blue);
 }
 
 @media (max-width: 1050px) {
@@ -2257,8 +2281,8 @@
   }
 
   .case-study-cover {
-    min-height: 220px;
-    aspect-ratio: 1.25;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
     margin-bottom: 47px;
   }
 

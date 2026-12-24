@@ -41,14 +41,14 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const form = event.currentTarget
-    const formData = new FormData(form)
     if (!onSubmit) {
       setSubmissionState('error')
-      setStatusMessage('No request was sent. Project enquiry submission is not connected yet.')
+      setStatusMessage('No request was sent. Online enquiries are not available yet.')
       return
     }
 
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const enquiry: ProjectEnquiry = {
       fullName: String(formData.get('fullName') ?? ''),
       email: String(formData.get('email') ?? ''),
@@ -61,7 +61,7 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
     }
 
     setSubmissionState('submitting')
-    setStatusMessage('Sending your project enquiry.')
+    setStatusMessage('Sending your project enquiry…')
     try {
       await onSubmit(enquiry)
       setSubmissionState('success')
@@ -71,32 +71,37 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
     } catch (error) {
       console.error('Project enquiry submission failed.', error)
       setSubmissionState('error')
-      setStatusMessage('We could not send your enquiry. Please try again later.')
+      setStatusMessage("We couldn't send your enquiry. Please try again later.")
     }
   }
 
   return (
     <form className="project-enquiry-form" onSubmit={handleSubmit}>
+      {!onSubmit && (
+        <p className="form-unavailable-note" id="form-unavailable-note" role="note">
+          Online project enquiries are not open yet. This form is a preview and cannot send your details.
+        </p>
+      )}
       <div className="form-grid">
         <label className="form-field">
           <span>Full name <b aria-hidden="true">*</b></span>
-          <input autoComplete="name" name="fullName" placeholder="Your name" required />
+          <input autoComplete="name" disabled={!onSubmit} name="fullName" placeholder="Your name" required />
         </label>
         <label className="form-field">
           <span>Email address <b aria-hidden="true">*</b></span>
-          <input autoComplete="email" name="email" placeholder="you@company.com" required type="email" />
+          <input autoComplete="email" disabled={!onSubmit} name="email" placeholder="you@company.com" required type="email" />
         </label>
         <label className="form-field">
-          <span>Company name <b aria-hidden="true">*</b></span>
-          <input autoComplete="organization" name="company" placeholder="Company name" required />
+          <span>Company or organisation <small>Optional</small></span>
+          <input autoComplete="organization" disabled={!onSubmit} name="company" placeholder="Company or organisation" />
         </label>
         <label className="form-field">
           <span>Phone number <small>Optional</small></span>
-          <input autoComplete="tel" name="phone" placeholder="Country code + number" type="tel" />
+          <input autoComplete="tel" disabled={!onSubmit} name="phone" placeholder="Country code + number" type="tel" />
         </label>
       </div>
 
-      <fieldset className="form-service-options">
+      <fieldset aria-describedby={!onSubmit ? 'form-unavailable-note' : undefined} className="form-service-options" disabled={!onSubmit}>
         <legend>Services required <b aria-hidden="true">*</b></legend>
         <p>Select all that apply.</p>
         <div className="form-checkbox-grid">
@@ -118,19 +123,21 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
 
       <div className="form-grid">
         <label className="form-field">
-          <span>Estimated project budget <b aria-hidden="true">*</b></span>
-          <select defaultValue="" name="budget" required>
-            <option disabled value="">Choose a range (USD)</option>
-            <option>Under $5,000</option>
-            <option>$5,000 – $15,000</option>
-            <option>$15,000 – $50,000</option>
-            <option>Over $50,000</option>
+          <span>Estimated project budget (USD) <b aria-hidden="true">*</b></span>
+          <select defaultValue="" disabled={!onSubmit} name="budget" required>
+            <option disabled value="">Choose a range</option>
+            <option>Under $1,000</option>
+            <option>$1,000–$2,999</option>
+            <option>$3,000–$4,999</option>
+            <option>$5,000–$14,999</option>
+            <option>$15,000+</option>
             <option>Not sure yet</option>
           </select>
+          <small className="form-field-helper">An estimate helps us understand the scope; it is not a quotation.</small>
         </label>
         <label className="form-field">
           <span>Expected timeline <b aria-hidden="true">*</b></span>
-          <select defaultValue="" name="timeline" required>
+          <select defaultValue="" disabled={!onSubmit} name="timeline" required>
             <option disabled value="">Choose a timeline</option>
             <option>As soon as practical</option>
             <option>Within 1–3 months</option>
@@ -144,10 +151,11 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
       <label className="form-field form-description-field">
         <span>Tell us about your project <b aria-hidden="true">*</b></span>
         <textarea
+          disabled={!onSubmit}
           maxLength={5000}
           minLength={20}
           name="description"
-          placeholder="What are you looking to build, and what should it help you achieve?"
+          placeholder="What do you want to build? Who will use it, and what should it help them achieve?"
           required
           rows={6}
         />
@@ -157,8 +165,10 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
         {statusMessage}
       </div>
       <div className="form-submit-row">
-        <button className="button button-primary" disabled={submissionState === 'submitting'} type="submit">
-          {submissionState === 'submitting' ? (
+        <button className="button button-primary" disabled={!onSubmit || submissionState === 'submitting'} type="submit">
+          {!onSubmit ? (
+            <>Enquiries opening soon</>
+          ) : submissionState === 'submitting' ? (
             <>Sending <LoaderCircle aria-hidden="true" className="form-spinner" size={16} /></>
           ) : (
             <>Send project enquiry <ArrowRight aria-hidden="true" size={16} /></>
@@ -166,9 +176,6 @@ function ProjectEnquiryForm({ onSubmit }: ProjectEnquiryFormProps) {
         </button>
         <span>Fields marked <b aria-hidden="true">*</b> are required.</span>
       </div>
-      <p className="form-connection-note">
-        The enquiry form is prepared for API integration. Submissions are not sent until that connection is configured.
-      </p>
     </form>
   )
 }

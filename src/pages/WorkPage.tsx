@@ -24,9 +24,9 @@ function WorkPage() {
     <div className="inner-page work-page">
       <PageHero
         className="work-page-hero"
-        description="Selected independent projects and professional portfolio work by Shaqlin Mondal. These projects are shown with their original attribution and are not represented as Native Solutions client engagements."
-        eyebrow="Our work / Selected projects"
-        title={<>Thoughtful work.<br /><em>Engineered to last.</em></>}
+        description="Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' own studio projects. Each entry identifies its original context and contribution."
+        eyebrow="Our work / Portfolio"
+        title={<>Digital products<br /><em>in practice.</em></>}
       />
 
       <section aria-label="Project portfolio" className="page-container work-catalog">
@@ -105,10 +105,10 @@ function WorkPage() {
 
       <div className="page-container work-page-note">
         <p>
-          Screenshots and details are included where available. Unpublished
-          information and outcomes are intentionally omitted.
+          Portfolio entries show the scope and project materials available for
+          public viewing. Private and archived work is identified accordingly.
         </p>
-        <a href="/contact">Discuss a project <ArrowUpRight aria-hidden="true" size={15} /></a>
+        <a className="button button-secondary" href="/contact">Discuss a project <ArrowUpRight aria-hidden="true" size={15} /></a>
       </div>
     </div>
   )

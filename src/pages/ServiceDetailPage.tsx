@@ -20,18 +20,18 @@ function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       <div className="page-container service-detail-content">
         <a className="back-link" href="/services"><ArrowLeft aria-hidden="true" size={15} /> All services</a>
         <section className="service-detail-intro" data-reveal>
-          <span className="page-index">WHAT WE DELIVER</span>
-          <h2>Thoughtful work.<br /><em>Useful outcomes.</em></h2>
+          <span className="page-index">Project scope</span>
+          <h2>What we can build.</h2>
           <p>{service.summary}</p>
         </section>
 
         <div className="service-detail-columns">
           <section className="detail-list-panel" data-reveal>
-            <p className="eyebrow"><span className="eyebrow-rule" />Deliverables</p>
+            <p className="eyebrow"><span className="eyebrow-rule" />Typical deliverables</p>
             <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
           <section className="detail-list-panel" data-reveal>
-            <p className="eyebrow"><span className="eyebrow-rule" />Business benefits</p>
+            <p className="eyebrow"><span className="eyebrow-rule" />What this helps you achieve</p>
             <ul>{service.benefits.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         </div>
@@ -39,7 +39,7 @@ function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         <section className="technology-panel" data-reveal>
           <div>
             <p className="eyebrow"><span className="eyebrow-rule" />Technical capabilities</p>
-            <h2>Tools chosen for<br /><em>the problem at hand.</em></h2>
+            <h2>Tools suited to your project.</h2>
           </div>
           <div className="technology-tags">
             {service.technologies.map((technology) => (
@@ -51,7 +51,7 @@ function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         <section className="page-cta-section service-detail-cta" data-reveal>
           <div>
             <p className="eyebrow"><span className="eyebrow-rule" />Next step</p>
-            <h2>Let’s talk about<br /><em>your project.</em></h2>
+            <h2>Let’s discuss your requirements.</h2>
           </div>
           <a className="button button-primary" href="/contact">
             Start a project <ArrowRight aria-hidden="true" size={17} />

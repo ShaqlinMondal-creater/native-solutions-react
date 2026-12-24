@@ -13,17 +13,18 @@ function ProcessSection() {
           <div>
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              The way we work
+              How we work
             </p>
             <h2 className="section-title" id="process-title">
-              Clarity at every
+              From first idea
               <br />
-              <em>stage of the journey.</em>
+              <em>to a working product.</em>
             </h2>
           </div>
           <p className="section-description">
-            A collaborative process keeps the right people involved and the
-            important decisions visible.
+            A clear process keeps the scope, design decisions, development and
+            delivery aligned. We define the work before building and review
+            progress as the product takes shape.
           </p>
         </div>
 

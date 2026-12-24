@@ -3,24 +3,24 @@ export const methodology = [
     number: '01',
     title: 'Discover',
     description:
-      'Understand the opportunity, the people, and what success needs to mean.',
+      'Understand your business goals, users, current workflows and constraints. Agree on a focused scope and what a useful first release should include.',
   },
   {
     number: '02',
     title: 'Design',
     description:
-      'Shape the experience and technical direction before committing to build.',
+      'Map the key user journeys, shape the interface and establish the technical structure before committing to the build.',
   },
   {
     number: '03',
     title: 'Develop',
     description:
-      'Engineer a dependable solution through focused, transparent iterations.',
+      'Build the agreed features in manageable iterations, connect the frontend and backend, and check functionality against requirements.',
   },
   {
     number: '04',
     title: 'Deliver',
     description:
-      'Launch with care, share what’s needed, and make the next step clear.',
+      'Review the product, address release issues, deploy within the agreed scope and hand over the information needed for ongoing use.',
   },
 ]

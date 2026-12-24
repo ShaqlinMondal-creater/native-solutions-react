@@ -5,7 +5,7 @@ const footerLinks = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Our work' },
   { href: '/about', label: 'About' },
-  { href: '/#process', label: 'Process' },
+  { href: '/#process', label: 'Our process' },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -22,8 +22,8 @@ function SiteFooter() {
             </span>
           </a>
           <p>
-            Software engineering and digital solutions, thoughtfully made for
-            what comes next.
+            Digital engineering for websites, software and connected business
+            systems.
           </p>
         </div>
         <nav aria-label="Footer navigation" className="footer-nav">
@@ -36,13 +36,13 @@ function SiteFooter() {
         </nav>
         <div className="footer-domain">
           <span className="footer-label">Digital studio</span>
-          <span>nativesolutions.live</span>
-          <span className="footer-launching">Digital engineering agency</span>
+          <span>Native Solutions</span>
+          <span className="footer-launching">Independent digital engineering studio</span>
         </div>
       </div>
       <div className="footer-bottom page-container">
         <span>© {new Date().getFullYear()} Native Solutions</span>
-        <span>Independent thinking. Intentional engineering.</span>
+        <span>Thoughtful design. Dependable engineering.</span>
         <a href="/#top">
           Back to top <ArrowUpRight aria-hidden="true" size={13} />
         </a>

@@ -65,36 +65,34 @@ function HeroSection() {
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">
             <span className="eyebrow-rule" />
-            Digital products, engineered for progress
+            Digital engineering studio
           </p>
           <h1 className="hero-title" id="hero-title" tabIndex={-1}>
-            <span>Engineering</span>
-            <span>Digital experiences</span>
-            <span className="hero-title-final">
-              that move <em>businesses</em> forward.
-            </span>
+            <span>We build digital products.</span>
+            <span className="hero-title-final">Engineered for real business.</span>
           </h1>
           <p className="hero-description">
-            We help businesses shape and build customer-facing websites,
-            internal tools, and integrations around the way their teams work.
+            From customer-facing websites and e-commerce to custom software,
+            SaaS and internal systems, we turn your business requirements into
+            clear, usable digital products.
           </p>
           <div className="hero-actions">
             <a className="button button-primary magnetic" data-magnetic href="/contact">
               Start a project <ArrowRight aria-hidden="true" size={17} />
             </a>
             <a className="button button-secondary" href="/services">
-              Explore our capabilities
+              Explore our services
             </a>
           </div>
           <p className="hero-note">
             <span className="live-indicator" />
-            Thoughtfully engineered. Built for what’s next.
+            Thoughtful design. Dependable engineering.
           </p>
         </div>
 
         <div className="hero-visual" ref={artworkRef}>
           <div
-            aria-label="Layered previews of responsive websites, applications, and digital platforms"
+            aria-label="Illustrative previews of a web application, mobile interface and digital storefront."
             className="interface-stage"
             role="img"
           >
@@ -194,7 +192,7 @@ function HeroSection() {
         </div>
       </div>
       <a aria-label="Scroll to services" className="scroll-cue" href="#services">
-        <span>Scroll to discover</span>
+        <span>Explore our capabilities</span>
         <ArrowDown aria-hidden="true" size={15} />
       </a>
     </section>

@@ -14,12 +14,14 @@ function TechnologyStackSection() {
             <h2 className="section-title" id="technology-stack-title">
               The right tools
               <br />
-              <em>for the work.</em>
+              <em>for every layer.</em>
             </h2>
           </div>
           <p className="section-description">
-            Proven web technologies across our project work. We choose tools to
-            fit the product, its users, and the team that will maintain it.
+            We work across modern frontend development, Laravel backend
+            engineering, relational databases and API integrations. The stack
+            is selected to suit the product, its users and its long-term
+            maintenance.
           </p>
         </div>
 

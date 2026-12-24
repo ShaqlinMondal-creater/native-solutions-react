@@ -34,21 +34,25 @@ export function usePageMotion(
     const effectCleanups: Array<() => void> = []
     const context = gsap.context(() => {
       root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
-        gsap.fromTo(
-          element,
-          { autoAlpha: 0, y: 28 },
-          {
-            autoAlpha: 1,
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: {
-              once: true,
-              start: 'top 88%',
-              trigger: element,
-            },
-            y: 0,
+        const trigger = ScrollTrigger.create({
+          once: true,
+          onEnter: () => {
+            const reveal = gsap.fromTo(
+              element,
+              { autoAlpha: 0, y: 28 },
+              {
+                autoAlpha: 1,
+                duration: 0.85,
+                ease: 'power3.out',
+                y: 0,
+              },
+            )
+            effectCleanups.push(() => reveal.kill())
           },
-        )
+          start: 'top 88%',
+          trigger: element,
+        })
+        effectCleanups.push(() => trigger.kill())
       })
 
       const timeline = root.querySelector<HTMLElement>('.process-timeline')

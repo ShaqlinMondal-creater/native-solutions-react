@@ -1,42 +1,51 @@
 import { ArrowRight, Check } from 'lucide-react'
 import PageHero from '../components/PageHero'
-import ProjectEnquiryForm from '../components/ProjectEnquiryForm'
+import ProjectEnquiryForm, { type ProjectEnquiry } from '../components/ProjectEnquiryForm'
 
-function ContactPage() {
+type ContactPageProps = {
+  onSubmit?: (enquiry: ProjectEnquiry) => Promise<void>
+}
+
+function ContactPage({ onSubmit }: ContactPageProps) {
   return (
     <div className="inner-page contact-page">
       <PageHero
         className="contact-page-hero"
-        description="A clear brief is a good place to begin. Share the challenge, the people it affects, and what you hope to make possible."
+        description="Tell us what you want to build, what problem it should solve and who will use it. A short outline is enough to define the next step."
         eyebrow="Contact / Project enquiry"
-        title={<>Let’s make<br /><em>something useful.</em></>}
+        title={<>Let’s talk about<br /><em>your project.</em></>}
       />
 
       <section className="page-container contact-page-layout">
         <div className="contact-form-panel">
           <div className="contact-form-heading" data-reveal>
-            <span className="page-index">TELL US ABOUT YOUR PROJECT</span>
-            <h2>Start with<br /><em>the essentials.</em></h2>
-            <p>We use this context to understand your needs and shape a useful next conversation.</p>
+            <span className="page-index">Project brief</span>
+            <h2>Tell us what<br /><em>you need.</em></h2>
+            <p>
+              {onSubmit
+                ? 'Share a few essentials about your project so we can understand the scope and discuss the next steps.'
+                : 'Project enquiries will open once our submission system is connected. You can review the information we will ask for below.'}
+            </p>
           </div>
-          <ProjectEnquiryForm />
+          <ProjectEnquiryForm onSubmit={onSubmit} />
         </div>
 
         <aside className="contact-aside" data-reveal>
-          <span className="page-index">A THOUGHTFUL FIRST STEP</span>
-          <h2>Good work starts<br /><em>with clarity.</em></h2>
+          <span className="page-index">Before you begin</span>
+          <h2>A few useful<br /><em>details.</em></h2>
           <p>
-            Tell us what you are trying to solve. You do not need a complete
-            specification—an outline of your goals and constraints is enough to begin.
+            You do not need a complete technical specification. An outline of
+            the idea, the intended users and any constraints gives the project a
+            useful starting point.
           </p>
           <ul>
-            <li><Check aria-hidden="true" size={15} /> The challenge and intended users</li>
-            <li><Check aria-hidden="true" size={15} /> The services you are considering</li>
-            <li><Check aria-hidden="true" size={15} /> Budget and timeline expectations</li>
+            <li><Check aria-hidden="true" size={15} /> What you are trying to build or improve</li>
+            <li><Check aria-hidden="true" size={15} /> Who will use the product</li>
+            <li><Check aria-hidden="true" size={15} /> Your expected budget and timeline</li>
           </ul>
           <div className="contact-next-step">
             <span>01</span>
-            <p><strong>Share the outline</strong><br />Use the form to set down the essentials.</p>
+            <p><strong>Prepare your brief</strong><br />Note your goals, essential features and any existing website or system you need to connect.</p>
             <ArrowRight aria-hidden="true" size={16} />
           </div>
         </aside>

@@ -8,15 +8,15 @@ function ServicesPage() {
     <div className="inner-page services-page">
       <PageHero
         className="services-page-hero"
-        description="Strategy, design, and software engineering in one focused partnership. We shape the right digital solution around your product, people, and day-to-day work."
+        description="From a public website to the software behind your operations, we help shape, design and develop digital products around the people who use them."
         eyebrow="Services / Digital engineering"
-        title={<>Build the right thing.<br /><em>Build it well.</em></>}
+        title={<>The right solution.<br /><em>Built around your business.</em></>}
       />
 
       <section aria-label="Our services" className="page-container services-catalog">
         <div className="services-catalog-intro" data-reveal>
-          <span className="page-index">01 — CAPABILITIES</span>
-          <p>Choose the capability closest to your current need—from a clearer customer journey to the systems that support daily operations.</p>
+          <span className="page-index">Explore our capabilities</span>
+          <p>Services can be combined into a single project when the requirements call for it.</p>
         </div>
         <div className="services-catalog-grid">
           {services.map((service) => (
@@ -40,14 +40,14 @@ function ServicesPage() {
       <section aria-labelledby="services-method-title" className="service-method-section">
         <div className="page-container service-method-grid">
           <div data-reveal>
-            <p className="eyebrow"><span className="eyebrow-rule" />A considered process</p>
+            <p className="eyebrow"><span className="eyebrow-rule" />How we deliver</p>
             <h2 className="section-title" id="services-method-title">
-              Clear thinking,
-              <br /><em>careful delivery.</em>
+              Clear decisions.
+              <br /><em>Steady progress.</em>
             </h2>
             <p className="section-description">
-              Good engineering starts with understanding the problem. We keep
-              scope visible, decisions collaborative, and progress easy to follow.
+              We agree on the scope, choose an appropriate technical direction,
+              and review working features as they are developed.
             </p>
           </div>
           <ol className="service-method-list">
@@ -63,11 +63,11 @@ function ServicesPage() {
 
       <section className="page-cta-section page-container" data-reveal>
         <div>
-          <p className="eyebrow"><span className="eyebrow-rule" />Start with a conversation</p>
-          <h2>Have a challenge<br /><em>worth solving?</em></h2>
+          <p className="eyebrow"><span className="eyebrow-rule" />Your next project</p>
+          <h2>Let’s turn your requirements<br /><em>into a plan.</em></h2>
         </div>
         <a className="button button-primary" href="/contact">
-          Tell us about it <ArrowRight aria-hidden="true" size={17} />
+          Discuss your project <ArrowRight aria-hidden="true" size={17} />
         </a>
       </section>
     </div>

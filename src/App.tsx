@@ -68,13 +68,13 @@ function getPageMeta(page: ReturnType<typeof getPage>) {
   switch (page.component) {
     case 'home':
       return {
-        title: 'Native Solutions — Engineering Digital Experiences',
-        description: 'Native Solutions designs and engineers websites, web applications, SaaS platforms, and responsive digital products for businesses.',
+        title: 'Native Solutions — Digital Engineering Studio',
+        description: 'Websites, custom software, SaaS and internal systems shaped around business requirements and the people who use them.',
       }
     case 'services':
       return {
         title: 'Digital Engineering Services | Native Solutions',
-        description: 'Explore custom software, web applications, SaaS, e-commerce, backend, design, and integration services from Native Solutions.',
+        description: 'Explore digital products and development services shaped around business needs, from public websites to operational software.',
       }
     case 'service-detail':
       return {
@@ -83,8 +83,8 @@ function getPageMeta(page: ReturnType<typeof getPage>) {
       }
     case 'work':
       return {
-        title: 'Selected Work | Native Solutions',
-        description: 'Explore selected digital products and experiences from Native Solutions, with project details shared only when verified.',
+        title: 'Our Work | Native Solutions',
+        description: "Explore independent projects, professional development work by Shaqlin Mondal and Native Solutions' studio projects, with original context and contribution.",
       }
     case 'case-study':
       return {
@@ -93,13 +93,13 @@ function getPageMeta(page: ReturnType<typeof getPage>) {
       }
     case 'about':
       return {
-        title: 'About Native Solutions | Digital Engineering Agency',
-        description: 'Learn about Native Solutions, a digital engineering agency bringing product thinking, interface design, and software engineering together.',
+        title: 'About Native Solutions | Digital Engineering Studio',
+        description: 'Native Solutions is an independent digital engineering studio focused on websites, custom software and connected business systems.',
       }
     case 'contact':
       return {
-        title: 'Start a Project | Contact Native Solutions',
-        description: 'Tell Native Solutions about your project goals, service needs, budget, and timeline.',
+        title: 'Project Enquiry | Native Solutions',
+        description: 'Review the information that can help shape your project scope. Online project enquiries are not open yet.',
       }
     case 'not-found':
       return {

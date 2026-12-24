@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   ArrowUpRight,
   Blocks,
   Braces,
@@ -32,16 +33,17 @@ function ServicesSection() {
       <div className="section-intro" data-reveal>
         <p className="eyebrow">
           <span className="eyebrow-rule" />
-          What we engineer
+          What we do
         </p>
         <h2 className="section-title" id="services-title">
-          Digital capability,
+          Digital solutions for
           <br />
-          <em>built with intent.</em>
+          <em>real business needs.</em>
         </h2>
         <p className="section-description">
-          We work with your team to prioritize the problem, define a practical
-          scope, and connect design and engineering through delivery.
+          Whether you are launching a product, improving an existing website or
+          connecting business operations, we bring design and full-stack
+          development together to build the right solution.
         </p>
       </div>
 
@@ -65,6 +67,9 @@ function ServicesSection() {
           )
         })}
       </div>
+      <a className="button button-secondary services-section-cta" href="/services">
+        Explore all services <ArrowRight aria-hidden="true" size={16} />
+      </a>
     </section>
   )
 }
