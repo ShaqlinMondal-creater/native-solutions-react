@@ -3,12 +3,14 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import BrandMark from './BrandMark'
 
 const links = [
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Our process' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Our work' },
+  { href: '/about', label: 'About' },
+  { href: '/#process', label: 'Our process' },
+  { href: '/contact', label: 'Contact' },
 ]
 
-function SiteNavigation() {
+function SiteNavigation({ pathname, currentHash }: { pathname: string; currentHash: string }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -39,7 +41,7 @@ function SiteNavigation() {
         <a
           aria-label="Native Solutions home"
           className="brand-lockup"
-          href="#top"
+          href="/"
           onClick={closeMenu}
         >
           <BrandMark className="brand-mark" />
@@ -54,21 +56,33 @@ function SiteNavigation() {
           className={`main-nav${menuOpen ? ' is-open' : ''}`}
           id="primary-navigation"
         >
-          {links.map(({ href, label }) => (
-            <a href={href} key={href} onClick={closeMenu}>
-              {label}
-            </a>
-          ))}
+          {links.map(({ href, label }) => {
+            const isCurrent =
+              (href === '/#process' && pathname === '/' && currentHash === '#process') ||
+              pathname === href ||
+              pathname.startsWith(`${href}/`)
+            return (
+              <a
+                aria-current={isCurrent ? 'page' : undefined}
+                className={isCurrent ? 'is-current-page' : undefined}
+                href={href}
+                key={href}
+                onClick={closeMenu}
+              >
+                {label}
+              </a>
+            )
+          })}
           <a
             className="nav-project-mobile"
-            href="#contact"
+            href="/contact"
             onClick={closeMenu}
           >
             Start a project <ArrowUpRight aria-hidden="true" size={16} />
           </a>
         </nav>
 
-        <a className="nav-project magnetic" data-magnetic href="#contact">
+        <a className="nav-project magnetic" data-magnetic href="/contact">
           Start a project <ArrowUpRight aria-hidden="true" size={16} />
         </a>
         <button

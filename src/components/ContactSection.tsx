@@ -16,7 +16,7 @@ function ContactSection() {
         <div className="contact-content">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            Native Solutions · Launching soon
+            Native Solutions · Project enquiries
           </p>
           <h2 id="contact-title">
             Let’s Build
@@ -24,18 +24,13 @@ function ContactSection() {
             What’s <em>Next.</em>
           </h2>
           <p className="contact-description">
-            Have a challenge worth solving? Our project inquiry channel is
-            coming soon. We’re preparing a thoughtful way to start the
-            conversation.
+            Have a challenge worth solving? Tell us what you’re building and
+            where you want to go. We’ll start with a thoughtful conversation.
           </p>
-          <span
-            aria-disabled="true"
-            className="button button-primary contact-cta"
-            role="status"
-          >
-            Project inquiries opening soon
+          <a className="button button-primary contact-cta" href="/contact">
+            Start a project
             <ArrowUpRight aria-hidden="true" size={17} />
-          </span>
+          </a>
         </div>
         <span aria-hidden="true" className="contact-coordinate">
           NS — NATIVE SOLUTIONS

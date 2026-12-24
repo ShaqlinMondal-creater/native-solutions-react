@@ -67,7 +67,7 @@ function HeroSection() {
             <span className="eyebrow-rule" />
             Digital products, engineered for progress
           </p>
-          <h1 className="hero-title" id="hero-title">
+          <h1 className="hero-title" id="hero-title" tabIndex={-1}>
             <span>Engineering</span>
             <span>Digital experiences</span>
             <span className="hero-title-final">
@@ -79,10 +79,10 @@ function HeroSection() {
             responsive digital products that help businesses move forward.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary magnetic" data-magnetic href="#contact">
+            <a className="button button-primary magnetic" data-magnetic href="/contact">
               Start a project <ArrowRight aria-hidden="true" size={17} />
             </a>
-            <a className="button button-secondary" href="#services">
+            <a className="button button-secondary" href="/services">
               Explore our capabilities
             </a>
           </div>

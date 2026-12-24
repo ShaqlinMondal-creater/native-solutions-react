@@ -9,65 +9,18 @@ import {
   Palette,
   ShoppingBag,
 } from 'lucide-react'
+import { services } from '../data/services'
 
-const services = [
-  {
-    number: '01',
-    icon: Code2,
-    title: 'Custom Software Development',
-    description:
-      'Purpose-built software shaped around the way your business needs to work.',
-  },
-  {
-    number: '02',
-    icon: Layers3,
-    title: 'Web Application Development',
-    description:
-      'Fast, reliable web applications designed for real people and real use.',
-  },
-  {
-    number: '03',
-    icon: ShoppingBag,
-    title: 'E-commerce Solutions',
-    description:
-      'Flexible digital storefronts that make it easier to manage and grow.',
-  },
-  {
-    number: '04',
-    icon: Blocks,
-    title: 'SaaS Development',
-    description:
-      'From early product thinking to robust software-as-a-service platforms.',
-  },
-  {
-    number: '05',
-    icon: Database,
-    title: 'Business Management Systems',
-    description:
-      'Connected tools that bring essential workflows into clearer view.',
-  },
-  {
-    number: '06',
-    icon: Braces,
-    title: 'API & Backend Development',
-    description:
-      'Secure foundations and dependable integrations for digital products.',
-  },
-  {
-    number: '07',
-    icon: Palette,
-    title: 'UI/UX Design',
-    description:
-      'Clear, considered interfaces that turn complex tasks into simple flows.',
-  },
-  {
-    number: '08',
-    icon: Cpu,
-    title: 'Automation & Integration',
-    description:
-      'Reduce repetitive work by connecting the systems you already rely on.',
-  },
-]
+const serviceIcons = {
+  code: Code2,
+  layers: Layers3,
+  commerce: ShoppingBag,
+  blocks: Blocks,
+  database: Database,
+  api: Braces,
+  design: Palette,
+  automation: Cpu,
+}
 
 function ServicesSection() {
   return (
@@ -93,21 +46,24 @@ function ServicesSection() {
       </div>
 
       <div className="service-grid">
-        {services.map(({ number, icon: Icon, title, description }) => (
-          <article className="service-card" data-reveal key={number}>
-            <div className="service-card-meta">
-              <span>{number}</span>
-              <Icon aria-hidden="true" className="service-icon" size={22} strokeWidth={1.5} />
-            </div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="service-arrow"
-              size={17}
-            />
-          </article>
-        ))}
+        {services.map(({ number, icon, slug, title, summary }) => {
+          const Icon = serviceIcons[icon]
+          return (
+            <a className="service-card" data-reveal href={`/services/${slug}`} key={number}>
+              <div className="service-card-meta">
+                <span>{number}</span>
+                <Icon aria-hidden="true" className="service-icon" size={22} strokeWidth={1.5} />
+              </div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="service-arrow"
+                size={17}
+              />
+            </a>
+          )
+        })}
       </div>
     </section>
   )

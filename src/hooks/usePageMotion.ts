@@ -5,7 +5,10 @@ import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
+export function usePageMotion(
+  rootRef: RefObject<HTMLElement | null>,
+  routeKey?: string,
+) {
   useEffect(() => {
     const root = rootRef.current
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -134,5 +137,5 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
       context.revert()
       effectCleanups.forEach((cleanup) => cleanup())
     }
-  }, [rootRef])
+  }, [rootRef, routeKey])
 }
